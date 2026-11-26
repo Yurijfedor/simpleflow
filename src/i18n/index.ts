@@ -61,6 +61,48 @@ const resources = {
           },
         },
       },
+
+      process: {
+        label: "UNSER ANSATZ",
+        title: "Einfach. Klar. Schritt für Schritt.",
+        description:
+          "Von der ersten Idee bis zur fertigen Lösung begleiten wir Sie durch einen transparenten und unkomplizierten Prozess.",
+        steps: {
+          discovery: {
+            number: "01",
+            title: "Wir verstehen Ihr Geschäft",
+            description:
+              "Wir sprechen über Ihre täglichen Aufgaben, Herausforderungen und Ziele. Gemeinsam finden wir heraus, wo digitale Lösungen wirklich helfen.",
+          },
+          solution: {
+            number: "02",
+            title: "Wir entwickeln die Lösung",
+            description:
+              "Wir planen und entwickeln eine passende Lösung – ohne unnötige Funktionen und technische Komplexität.",
+          },
+          launch: {
+            number: "03",
+            title: "Wir bringen sie zum Einsatz",
+            description:
+              "Wir testen die Lösung, erklären Ihnen die Bedienung und unterstützen Sie beim Start.",
+          },
+        },
+      },
+      about: {
+        label: "ÜBER SIMPLEFLOW",
+        title:
+          "Technologie soll Arbeit erleichtern. Nicht komplizierter machen.",
+        description:
+          "Wir glauben, dass auch kleine Unternehmen von moderner Technologie profitieren sollten – ohne große Budgets und ohne komplizierte Systeme.",
+        principleTitle: "Unser Prinzip",
+        principle:
+          "Jede Funktion muss einen konkreten Nutzen haben. Jeder Klick weniger ist ein Schritt in Richtung eines einfacheren Arbeitsalltags.",
+        points: {
+          practical: "Praktische Lösungen statt technischer Spielereien",
+          simple: "Einfache Bedienung statt unnötiger Komplexität",
+          personal: "Direkte Kommunikation und individuelle Betreuung",
+        },
+      },
     },
   },
   uk: {
@@ -120,6 +162,47 @@ const resources = {
               "Онлайн-запис, автоматичні підтвердження та нагадування — зручно для вас і ваших клієнтів.",
             detail: "Запис і бронювання",
           },
+        },
+      },
+
+      process: {
+        label: "НАШ ПІДХІД",
+        title: "Просто. Зрозуміло. Крок за кроком.",
+        description:
+          "Від першої ідеї до готового рішення ми супроводжуємо вас через прозорий і зрозумілий процес.",
+        steps: {
+          discovery: {
+            number: "01",
+            title: "Ми розуміємо ваш бізнес",
+            description:
+              "Обговорюємо щоденні завдання, труднощі та цілі. Разом визначаємо, де цифрові рішення справді можуть допомогти.",
+          },
+          solution: {
+            number: "02",
+            title: "Ми створюємо рішення",
+            description:
+              "Плануємо та розробляємо рішення відповідно до ваших потреб — без зайвих функцій і технічної складності.",
+          },
+          launch: {
+            number: "03",
+            title: "Запускаємо в роботу",
+            description:
+              "Тестуємо рішення, пояснюємо принцип роботи та допомагаємо вам розпочати його використання.",
+          },
+        },
+      },
+      about: {
+        label: "ПРО SIMPLEFLOW",
+        title: "Технології мають спрощувати роботу, а не ускладнювати її.",
+        description:
+          "Ми віримо, що малий бізнес також повинен мати доступ до сучасних технологій — без великих бюджетів і складних систем.",
+        principleTitle: "Наш принцип",
+        principle:
+          "Кожна функція повинна приносити конкретну користь. Кожен зайвий клік — це можливість зробити щоденну роботу простішою.",
+        points: {
+          practical: "Практичні рішення замість технологій заради технологій",
+          simple: "Простота використання замість зайвої складності",
+          personal: "Пряме спілкування та індивідуальний підхід",
         },
       },
     },
