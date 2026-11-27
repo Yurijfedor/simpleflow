@@ -157,6 +157,16 @@ const resources = {
         privacyIntro:
           "Hier informieren wir darüber, welche personenbezogenen Daten beim Besuch dieser Website verarbeitet werden und welche Rechte Sie haben.",
       },
+      seo: {
+        title: "SimpleFlow – Digitale Lösungen für kleine Unternehmen",
+        description:
+          "Moderne Websites, intelligente Automatisierung und praktische KI-Lösungen für kleine Unternehmen. Einfach, klar und effizient.",
+        impressumTitle: "Impressum – SimpleFlow",
+        impressumDescription:
+          "Rechtliche Anbieterinformationen von SimpleFlow.",
+        privacyTitle: "Datenschutzerklärung – SimpleFlow",
+        privacyDescription: "Informationen zum Datenschutz bei SimpleFlow.",
+      },
     },
   },
   uk: {
@@ -311,6 +321,16 @@ const resources = {
           "Необхідні юридичні відомості будуть додані та перевірені перед публікацією.",
         privacyIntro:
           "Тут ми пояснимо, які персональні дані обробляються під час відвідування сайту та які права має користувач.",
+      },
+      seo: {
+        title: "SimpleFlow – Цифрові рішення для малого бізнесу",
+        description:
+          "Сучасні сайти, розумна автоматизація та практичні AI-рішення для малого бізнесу. Просто, зрозуміло та ефективно.",
+        impressumTitle: "Вихідні дані – SimpleFlow",
+        impressumDescription: "Юридична інформація про SimpleFlow.",
+        privacyTitle: "Політика конфіденційності – SimpleFlow",
+        privacyDescription:
+          "Інформація про обробку персональних даних на SimpleFlow.",
       },
     },
   },

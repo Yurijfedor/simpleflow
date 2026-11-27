@@ -7,6 +7,7 @@ import Process from "./components/sections/Process";
 import About from "./components/sections/About";
 import Contact from "./components/sections/Contact";
 import LegalPage from "./pages/LegalPage";
+import Seo from "./components/layout/Seo";
 
 function HomePage() {
   return (
@@ -28,12 +29,15 @@ function HomePage() {
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/impressum" element={<LegalPage />} />
-      <Route path="/datenschutz" element={<LegalPage />} />
-      <Route path="*" element={<HomePage />} />
-    </Routes>
+    <>
+      <Seo />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/impressum" element={<LegalPage />} />
+        <Route path="/datenschutz" element={<LegalPage />} />
+        <Route path="*" element={<HomePage />} />
+      </Routes>
+    </>
   );
 }
 
