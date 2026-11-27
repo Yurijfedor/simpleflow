@@ -136,6 +136,27 @@ const resources = {
           invalidEmail: "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
         },
       },
+
+      footer: {
+        tagline: "Weniger Aufwand. Weniger Klicks. Mehr Geschäft.",
+        navigation: "Navigation",
+        legal: "Rechtliches",
+        impressum: "Impressum",
+        privacy: "Datenschutzerklärung",
+        contact: "Kontakt",
+        copyright: "Alle Rechte vorbehalten.",
+        location: "Mayen-Koblenz, Deutschland",
+      },
+      legal: {
+        back: "Zurück zur Startseite",
+        impressumTitle: "Impressum",
+        privacyTitle: "Datenschutzerklärung",
+        draftNotice: "Diese Seite befindet sich noch in Vorbereitung.",
+        missingInfo:
+          "Die rechtlich erforderlichen Angaben werden vor der Veröffentlichung ergänzt und geprüft.",
+        privacyIntro:
+          "Hier informieren wir darüber, welche personenbezogenen Daten beim Besuch dieser Website verarbeitet werden und welche Rechte Sie haben.",
+      },
     },
   },
   uk: {
@@ -269,6 +290,27 @@ const resources = {
           required: "Будь ласка, заповніть це поле.",
           invalidEmail: "Будь ласка, введіть коректну електронну адресу.",
         },
+      },
+
+      footer: {
+        tagline: "Менше роботи. Менше кліків. Більше бізнесу.",
+        navigation: "Навігація",
+        legal: "Правова інформація",
+        impressum: "Вихідні дані (Impressum)",
+        privacy: "Політика конфіденційності",
+        contact: "Контакти",
+        copyright: "Усі права захищені.",
+        location: "Регіон Mayen-Koblenz, Німеччина",
+      },
+      legal: {
+        back: "Повернутися на головну",
+        impressumTitle: "Вихідні дані (Impressum)",
+        privacyTitle: "Політика конфіденційності",
+        draftNotice: "Ця сторінка ще готується.",
+        missingInfo:
+          "Необхідні юридичні відомості будуть додані та перевірені перед публікацією.",
+        privacyIntro:
+          "Тут ми пояснимо, які персональні дані обробляються під час відвідування сайту та які права має користувач.",
       },
     },
   },

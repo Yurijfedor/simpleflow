@@ -15,7 +15,7 @@ function Header() {
 
   return (
     <header className="site-header">
-      <a className="logo" href="#home" onClick={closeMenu}>
+      <a className="logo" href="/#home" onClick={closeMenu}>
         Simple<span>Flow</span>
         <i>.</i>
       </a>
@@ -32,16 +32,16 @@ function Header() {
 
       <div className={`header-content ${menuOpen ? "is-open" : ""}`}>
         <nav className="main-nav">
-          <a href="#services" onClick={closeMenu}>
+          <a href="/#services" onClick={closeMenu}>
             {t("nav.services")}
           </a>
-          <a href="#process" onClick={closeMenu}>
+          <a href="/#process" onClick={closeMenu}>
             {t("nav.process")}
           </a>
-          <a href="#about" onClick={closeMenu}>
+          <a href="/#about" onClick={closeMenu}>
             {t("nav.about")}
           </a>
-          <a href="#contact" onClick={closeMenu}>
+          <a href="/#contact" onClick={closeMenu}>
             {t("nav.contact")}
           </a>
         </nav>
@@ -66,7 +66,7 @@ function Header() {
             </button>
           </div>
 
-          <a className="header-cta" href="#contact" onClick={closeMenu}>
+          <a className="header-cta" href="/#contact" onClick={closeMenu}>
             {t("nav.cta")}
             <ArrowUpRight size={16} />
           </a>
