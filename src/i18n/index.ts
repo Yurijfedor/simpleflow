@@ -103,6 +103,39 @@ const resources = {
           personal: "Direkte Kommunikation und individuelle Betreuung",
         },
       },
+
+      contact: {
+        label: "LASSEN SIE UNS SPRECHEN",
+        title: "Was können wir für Ihr Unternehmen tun?",
+        description:
+          "Erzählen Sie uns kurz von Ihrer Idee oder Herausforderung. Gemeinsam finden wir eine passende Lösung.",
+        form: {
+          name: "Ihr Name",
+          namePlaceholder: "Max Mustermann",
+          email: "E-Mail-Adresse",
+          emailPlaceholder: "max@unternehmen.de",
+          service: "Wofür interessieren Sie sich?",
+          servicePlaceholder: "Bitte auswählen",
+          services: {
+            website: "Smart Website",
+            automation: "Business Automation",
+            ai: "AI Assistant",
+            booking: "Smart Booking",
+            other: "Etwas anderes",
+          },
+          message: "Ihre Nachricht",
+          messagePlaceholder:
+            "Beschreiben Sie kurz Ihr Projekt oder Ihre Idee ...",
+          submit: "Anfrage vorbereiten",
+          note: "Unverbindlich und ohne Verpflichtung.",
+          successTitle: "Formular erfolgreich geprüft",
+          successMessage:
+            "Dies ist derzeit eine Vorschau. Ihre Anfrage wurde noch nicht versendet.",
+          reset: "Formular erneut ausfüllen",
+          required: "Bitte füllen Sie dieses Feld aus.",
+          invalidEmail: "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+        },
+      },
     },
   },
   uk: {
@@ -203,6 +236,38 @@ const resources = {
           practical: "Практичні рішення замість технологій заради технологій",
           simple: "Простота використання замість зайвої складності",
           personal: "Пряме спілкування та індивідуальний підхід",
+        },
+      },
+
+      contact: {
+        label: "ДАВАЙТЕ ОБГОВОРИМО",
+        title: "Чим ми можемо допомогти вашому бізнесу?",
+        description:
+          "Розкажіть коротко про вашу ідею або проблему. Разом знайдемо відповідне рішення.",
+        form: {
+          name: "Ваше ім’я",
+          namePlaceholder: "Іван Петренко",
+          email: "Електронна пошта",
+          emailPlaceholder: "ivan@company.com",
+          service: "Яка послуга вас цікавить?",
+          servicePlaceholder: "Оберіть послугу",
+          services: {
+            website: "Smart Website",
+            automation: "Business Automation",
+            ai: "AI Assistant",
+            booking: "Smart Booking",
+            other: "Інше",
+          },
+          message: "Ваше повідомлення",
+          messagePlaceholder: "Коротко опишіть ваш проєкт або ідею ...",
+          submit: "Підготувати заявку",
+          note: "Без зобов’язань і жодного тиску.",
+          successTitle: "Форму успішно перевірено",
+          successMessage:
+            "Зараз це демонстраційна версія. Ваша заявка ще не була надіслана.",
+          reset: "Заповнити форму ще раз",
+          required: "Будь ласка, заповніть це поле.",
+          invalidEmail: "Будь ласка, введіть коректну електронну адресу.",
         },
       },
     },
