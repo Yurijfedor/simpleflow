@@ -126,11 +126,15 @@ const resources = {
           message: "Ihre Nachricht",
           messagePlaceholder:
             "Beschreiben Sie kurz Ihr Projekt oder Ihre Idee ...",
-          submit: "Anfrage vorbereiten",
+          submit: "Anfrage senden",
           note: "Unverbindlich und ohne Verpflichtung.",
-          successTitle: "Formular erfolgreich geprüft",
+          successTitle: "Vielen Dank für Ihre Anfrage!",
           successMessage:
-            "Dies ist derzeit eine Vorschau. Ihre Anfrage wurde noch nicht versendet.",
+            "Ihre Nachricht wurde erfolgreich übermittelt. Wir melden uns so bald wie möglich.",
+          errorTitle: "Anfrage konnte nicht gesendet werden",
+          errorMessage:
+            "Bitte versuchen Sie es später erneut oder kontaktieren Sie uns direkt.",
+          sending: "Wird gesendet...",
           reset: "Formular erneut ausfüllen",
           required: "Bitte füllen Sie dieses Feld aus.",
           invalidEmail: "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
@@ -291,11 +295,15 @@ const resources = {
           },
           message: "Ваше повідомлення",
           messagePlaceholder: "Коротко опишіть ваш проєкт або ідею ...",
-          submit: "Підготувати заявку",
+          submit: "Надіслати заявку",
           note: "Без зобов’язань і жодного тиску.",
-          successTitle: "Форму успішно перевірено",
+          successTitle: "Дякуємо за ваше звернення!",
           successMessage:
-            "Зараз це демонстраційна версія. Ваша заявка ще не була надіслана.",
+            "Ваше повідомлення успішно надіслано. Ми зв'яжемося з вами найближчим часом.",
+          errorTitle: "Не вдалося надіслати заявку",
+          errorMessage:
+            "Спробуйте ще раз пізніше або зв'яжіться з нами іншим способом.",
+          sending: "Надсилання...",
           reset: "Заповнити форму ще раз",
           required: "Будь ласка, заповніть це поле.",
           invalidEmail: "Будь ласка, введіть коректну електронну адресу.",

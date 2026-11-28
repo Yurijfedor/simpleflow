@@ -2,17 +2,74 @@ import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, CheckCircle2, Send } from "lucide-react";
 
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
+const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+
 function Contact() {
   const { t } = useTranslation();
-  const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState(false);
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmitted(true);
+
+    if (submitting) return;
+
+    setSubmitting(true);
+    setError(false);
+
+    try {
+      if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
+        throw new Error("Supabase configuration is missing");
+      }
+
+      const form = event.currentTarget;
+      const formData = new FormData(form);
+
+      const payload = {
+        name: String(formData.get("name") ?? "").trim(),
+        email: String(formData.get("email") ?? "").trim(),
+        service: String(formData.get("service") ?? ""),
+        message: String(formData.get("message") ?? "").trim(),
+        website_url: String(formData.get("website_url") ?? ""),
+      };
+
+      const response = await fetch(
+        `${SUPABASE_URL.replace(/\/$/, "")}/functions/v1/submit-lead`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+          },
+          body: JSON.stringify(payload),
+        },
+      );
+
+      if (!response.ok) {
+        throw new Error(`Request failed: ${response.status}`);
+      }
+
+      const result = await response.json();
+
+      if (!result.success) {
+        throw new Error("Submission was not successful");
+      }
+
+      setSubmitted(true);
+    } catch (err) {
+      console.error("Contact form submission failed:", err);
+      setError(true);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const resetForm = () => {
     setSubmitted(false);
+    setError(false);
   };
 
   return (
@@ -53,11 +110,39 @@ function Contact() {
             </button>
           </div>
         ) : (
-          <form
-            className="contact-form"
-            onSubmit={handleSubmit}
-            onChange={() => setSubmitted(false)}
-          >
+          <form className="contact-form" onSubmit={handleSubmit}>
+            {error && (
+              <div className="form-error" role="alert">
+                <h3>{t("contact.form.errorTitle")}</h3>
+                <p>{t("contact.form.errorMessage")}</p>
+              </div>
+            )}
+
+            {/* Honeypot field for basic bot protection */}
+            <div
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                width: "1px",
+                height: "1px",
+                padding: 0,
+                margin: "-1px",
+                overflow: "hidden",
+                clip: "rect(0, 0, 0, 0)",
+                whiteSpace: "nowrap",
+                border: 0,
+              }}
+            >
+              <label htmlFor="contact-website-url">Website</label>
+              <input
+                id="contact-website-url"
+                type="text"
+                name="website_url"
+                tabIndex={-1}
+                autoComplete="off"
+              />
+            </div>
+
             <div className="form-row">
               <div className="form-field">
                 <label htmlFor="contact-name">{t("contact.form.name")}</label>
@@ -69,6 +154,7 @@ function Contact() {
                   autoComplete="name"
                   required
                   minLength={2}
+                  maxLength={120}
                 />
               </div>
 
@@ -81,6 +167,7 @@ function Contact() {
                   placeholder={t("contact.form.emailPlaceholder")}
                   autoComplete="email"
                   required
+                  maxLength={254}
                 />
               </div>
             </div>
@@ -127,11 +214,19 @@ function Contact() {
                 rows={5}
                 required
                 minLength={10}
+                maxLength={5000}
               />
             </div>
 
-            <button className="button button-primary form-submit" type="submit">
-              {t("contact.form.submit")}
+            <button
+              className="button button-primary form-submit"
+              type="submit"
+              disabled={submitting}
+            >
+              {submitting
+                ? t("contact.form.sending")
+                : t("contact.form.submit")}
+
               <ArrowRight size={18} />
             </button>
           </form>
