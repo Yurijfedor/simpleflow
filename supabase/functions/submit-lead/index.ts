@@ -1,6 +1,30 @@
-
 import "@supabase/functions-js/edge-runtime.d.ts";
 import { withSupabase } from "@supabase/server";
+
+const RATE_LIMIT = 5;
+const RATE_WINDOW_SECONDS = 600;
+
+async function hashIp(ip: string, secret: string): Promise<string> {
+  const encoder = new TextEncoder();
+
+  const key = await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+
+  const signature = await crypto.subtle.sign(
+    "HMAC",
+    key,
+    encoder.encode(ip),
+  );
+
+  return Array.from(new Uint8Array(signature))
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("");
+}
 
 const ALLOWED_SERVICES = [
   "website",
@@ -27,6 +51,77 @@ export default {
         return jsonResponse(
           { error: "Method not allowed" },
           405,
+        );
+      }
+      // Rate limiting: maximum 5 requests per 10 minutes per IP.
+      const ip = req.headers.get("cf-connecting-ip");
+      const rateLimitSecret = Deno.env.get("LEAD_RATE_LIMIT_SECRET");
+
+      // Fail closed if the trusted IP header or server secret is missing.
+      if (!ip || !rateLimitSecret) {
+        console.error("Rate limiting configuration is unavailable");
+
+        return jsonResponse(
+          { error: "Service temporarily unavailable" },
+          503,
+        );
+      }
+
+      try {
+        const ipHash = await hashIp(ip, rateLimitSecret);
+
+        const { data, error } = await ctx.supabaseAdmin.rpc(
+          "consume_lead_rate_limit",
+          {
+            p_ip_hash: ipHash,
+            p_limit: RATE_LIMIT,
+            p_window_seconds: RATE_WINDOW_SECONDS,
+          },
+        );
+
+        if (error) {
+          console.error("Rate limit check failed:", error);
+
+          return jsonResponse(
+            { error: "Service temporarily unavailable" },
+            503,
+          );
+        }
+
+        const limitResult = Array.isArray(data) ? data[0] : null;
+
+        if (!limitResult || typeof limitResult.allowed !== "boolean") {
+          console.error("Invalid rate limit response");
+
+          return jsonResponse(
+            { error: "Service temporarily unavailable" },
+            503,
+          );
+        }
+
+        if (!limitResult.allowed) {
+          const retryAfter = Number(limitResult.retry_after_seconds) || 600;
+
+          return new Response(
+            JSON.stringify({
+              error: "Too many requests",
+              retryAfterSeconds: retryAfter,
+            }),
+            {
+              status: 429,
+              headers: {
+                "Content-Type": "application/json",
+                "Retry-After": String(retryAfter),
+              },
+            },
+          );
+        }
+      } catch (err) {
+        console.error("Rate limiting failed:", err);
+
+        return jsonResponse(
+          { error: "Service temporarily unavailable" },
+          503,
         );
       }
 
@@ -74,25 +169,19 @@ export default {
         return jsonResponse({ success: true });
       }
 
-      const name =
-        typeof payload.name === "string"
-          ? payload.name.trim()
-          : "";
+      const name = typeof payload.name === "string" ? payload.name.trim() : "";
 
-      const email =
-        typeof payload.email === "string"
-          ? payload.email.trim().toLowerCase()
-          : "";
+      const email = typeof payload.email === "string"
+        ? payload.email.trim().toLowerCase()
+        : "";
 
-      const service =
-        typeof payload.service === "string"
-          ? payload.service.trim()
-          : "";
+      const service = typeof payload.service === "string"
+        ? payload.service.trim()
+        : "";
 
-      const message =
-        typeof payload.message === "string"
-          ? payload.message.trim()
-          : "";
+      const message = typeof payload.message === "string"
+        ? payload.message.trim()
+        : "";
 
       if (name.length < 2 || name.length > 120) {
         return jsonResponse(

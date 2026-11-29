@@ -10,7 +10,7 @@ function Contact() {
 
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<"rateLimit" | "general" | null>(null);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -18,7 +18,7 @@ function Contact() {
     if (submitting) return;
 
     setSubmitting(true);
-    setError(false);
+    setError(null);
 
     try {
       if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
@@ -48,6 +48,11 @@ function Contact() {
         },
       );
 
+      if (response.status === 429) {
+        setError("rateLimit");
+        return;
+      }
+
       if (!response.ok) {
         throw new Error(`Request failed: ${response.status}`);
       }
@@ -61,7 +66,7 @@ function Contact() {
       setSubmitted(true);
     } catch (err) {
       console.error("Contact form submission failed:", err);
-      setError(true);
+      setError("general");
     } finally {
       setSubmitting(false);
     }
@@ -69,7 +74,7 @@ function Contact() {
 
   const resetForm = () => {
     setSubmitted(false);
-    setError(false);
+    setError(null);
   };
 
   return (
@@ -113,8 +118,17 @@ function Contact() {
           <form className="contact-form" onSubmit={handleSubmit}>
             {error && (
               <div className="form-error" role="alert">
-                <h3>{t("contact.form.errorTitle")}</h3>
-                <p>{t("contact.form.errorMessage")}</p>
+                <h3>
+                  {error === "rateLimit"
+                    ? t("contact.form.rateLimitTitle")
+                    : t("contact.form.errorTitle")}
+                </h3>
+
+                <p>
+                  {error === "rateLimit"
+                    ? t("contact.form.rateLimitMessage")
+                    : t("contact.form.errorMessage")}
+                </p>
               </div>
             )}
 

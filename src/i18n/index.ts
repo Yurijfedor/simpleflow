@@ -138,6 +138,9 @@ const resources = {
           reset: "Formular erneut ausfüllen",
           required: "Bitte füllen Sie dieses Feld aus.",
           invalidEmail: "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+          rateLimitTitle: "Bitte warten Sie einen Moment",
+          rateLimitMessage:
+            "Sie haben zu viele Anfragen in kurzer Zeit gesendet. Bitte versuchen Sie es in einigen Minuten erneut.",
         },
       },
 
@@ -307,6 +310,9 @@ const resources = {
           reset: "Заповнити форму ще раз",
           required: "Будь ласка, заповніть це поле.",
           invalidEmail: "Будь ласка, введіть коректну електронну адресу.",
+          rateLimitTitle: "Будь ласка, зачекайте",
+          rateLimitMessage:
+            "Ви надіслали забагато запитів за короткий час. Будь ласка, спробуйте ще раз через кілька хвилин.",
         },
       },
 
