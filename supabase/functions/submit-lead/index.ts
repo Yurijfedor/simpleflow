@@ -237,6 +237,81 @@ export default {
         );
       }
 
+      // Send Telegram notification after the lead is saved.
+      try {
+        const botToken = Deno.env.get("TELEGRAM_BOT_TOKEN");
+        const chatId = Deno.env.get("TELEGRAM_CHAT_ID");
+
+        if (!botToken || !chatId) {
+          throw new Error("Telegram configuration is missing");
+        }
+
+        const escapeHtml = (value: string) =>
+          value.replace(/[&<>"']/g, (char) => {
+            const entities: Record<string, string> = {
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            };
+
+            return entities[char];
+          });
+
+        const serviceLabels: Record<string, string> = {
+          website: "Website",
+          automation: "Business Automation",
+          ai: "AI Solutions",
+          booking: "Online Booking",
+          other: "Other",
+        };
+
+        const telegramMessage = [
+          "<b>New SimpleFlow Lead!</b>",
+          "",
+          `<b>Name:</b> ${escapeHtml(name)}`,
+          `<b>Email:</b> ${escapeHtml(email)}`,
+          `<b>Service:</b> ${serviceLabels[service]}`,
+          "",
+          "<b>Message:</b>",
+          escapeHtml(message),
+        ].join("\n");
+
+        const telegramResponse = await fetch(
+          `https://api.telegram.org/bot${botToken}/sendMessage`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              chat_id: chatId,
+              text: telegramMessage,
+              parse_mode: "HTML",
+              disable_web_page_preview: true,
+            }),
+            signal: AbortSignal.timeout(10000),
+          },
+        );
+
+        const telegramResult = await telegramResponse.json();
+
+        if (!telegramResponse.ok || !telegramResult.ok) {
+          console.error(
+            "Telegram delivery failed:",
+            telegramResult.error_code ?? telegramResponse.status,
+          );
+        } else {
+          console.log("Telegram notification sent successfully");
+        }
+      } catch (err) {
+        console.error(
+          "Telegram notification failed:",
+          err instanceof Error ? err.message : "Unknown error",
+        );
+      }
+
       return jsonResponse({ success: true }, 201);
     },
   ),

@@ -500,7 +500,7 @@
       "enabled": true,
       "verify_jwt": false,
       "import_map": "./functions/submit-lead/deno.json",
-      "entrypoint": "./functions/submit-lead/index.ts"
-    }
+      "entrypoint": "./functions/submit-lead/index.ts",
+    },
   },
 }
