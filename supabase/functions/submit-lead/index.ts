@@ -312,6 +312,88 @@ export default {
         );
       }
 
+      // Send email notification after the lead is saved.
+      try {
+        const resendApiKey = Deno.env.get("RESEND_API_KEY");
+        const notificationEmail = Deno.env.get("LEAD_NOTIFICATION_EMAIL");
+
+        if (!resendApiKey || !notificationEmail) {
+          throw new Error("Email notification configuration is missing");
+        }
+
+        const escapeHtml = (value: string) =>
+          value.replace(/[&<>"']/g, (char) => {
+            const entities: Record<string, string> = {
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            };
+
+            return entities[char];
+          });
+
+        const serviceLabels: Record<string, string> = {
+          website: "Website",
+          automation: "Business Automation",
+          ai: "AI Solutions",
+          booking: "Online Booking",
+          other: "Other",
+        };
+
+        const emailHtml = `
+          <h2>New SimpleFlow Lead!</h2>
+          <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+          <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+          <p><strong>Service:</strong> ${serviceLabels[service]}</p>
+          <h3>Message:</h3>
+          <p>${escapeHtml(message).replace(/\n/g, "<br>")}</p>
+        `;
+
+        const emailResponse = await fetch(
+          "https://api.resend.com/emails",
+          {
+            method: "POST",
+            headers: {
+              "Authorization": `Bearer ${resendApiKey}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              from: "SimpleFlow <onboarding@resend.dev>",
+              to: [notificationEmail],
+              subject: "New SimpleFlow Lead",
+              html: emailHtml,
+              text: [
+                "New SimpleFlow Lead!",
+                "",
+                `Name: ${name}`,
+                `Email: ${email}`,
+                `Service: ${serviceLabels[service]}`,
+                "",
+                "Message:",
+                message,
+              ].join("\n"),
+            }),
+            signal: AbortSignal.timeout(10000),
+          },
+        );
+
+        if (!emailResponse.ok) {
+          console.error(
+            "Email delivery failed:",
+            emailResponse.status,
+          );
+        } else {
+          console.log("Email notification sent successfully");
+        }
+      } catch (err) {
+        console.error(
+          "Email notification failed:",
+          err instanceof Error ? err.message : "Unknown error",
+        );
+      }
+
       return jsonResponse({ success: true }, 201);
     },
   ),
