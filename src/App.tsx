@@ -8,12 +8,12 @@ import About from "./components/sections/About";
 import Contact from "./components/sections/Contact";
 import LegalPage from "./pages/LegalPage";
 import Seo from "./components/layout/Seo";
+import AdminRoute from "./components/admin/AdminRoute";
 
 function HomePage() {
   return (
     <>
       <Header />
-
       <main>
         <Hero />
         <Services />
@@ -21,10 +21,17 @@ function HomePage() {
         <About />
         <Contact />
       </main>
-
       <Footer />
     </>
   );
+}
+
+function AdminLoginPage() {
+  return <main>Admin login page — coming soon.</main>;
+}
+
+function AdminDashboardPage() {
+  return <main>SimpleFlow CRM — coming soon.</main>;
 }
 
 function App() {
@@ -35,6 +42,13 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/impressum" element={<LegalPage />} />
         <Route path="/datenschutz" element={<LegalPage />} />
+
+        <Route path="/admin/login" element={<AdminLoginPage />} />
+
+        <Route element={<AdminRoute />}>
+          <Route path="/admin" element={<AdminDashboardPage />} />
+        </Route>
+
         <Route path="*" element={<HomePage />} />
       </Routes>
     </>
