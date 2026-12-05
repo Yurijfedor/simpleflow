@@ -6,6 +6,7 @@ import { AuthContext } from "./auth-context";
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isPasswordRecovery, setIsPasswordRecovery] = useState(false);
 
   useEffect(() => {
     let mounted = true;
@@ -23,10 +24,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      if (mounted) {
-        setSession(nextSession);
-        setLoading(false);
+    } = supabase.auth.onAuthStateChange((event, nextSession) => {
+      if (!mounted) return;
+
+      setSession(nextSession);
+      setLoading(false);
+
+      if (event === "PASSWORD_RECOVERY") {
+        setIsPasswordRecovery(true);
+      }
+
+      if (event === "SIGNED_OUT" || event === "SIGNED_IN") {
+        setIsPasswordRecovery(false);
       }
     });
 
@@ -49,6 +58,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { error } = await supabase.auth.signOut();
 
     if (error) throw error;
+    setIsPasswordRecovery(false);
+  };
+
+  const completePasswordRecovery = () => {
+    setIsPasswordRecovery(false);
   };
 
   return (
@@ -57,8 +71,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         session,
         user: session?.user ?? null,
         loading,
+        isPasswordRecovery,
         signIn,
         signOut,
+        completePasswordRecovery,
       }}
     >
       {children}
