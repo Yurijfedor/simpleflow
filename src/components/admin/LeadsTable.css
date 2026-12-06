@@ -1,0 +1,141 @@
+.crm-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+.crm-stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: #111827;
+  border: 1px solid #273449;
+  border-radius: 12px;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.crm-stat-card:hover {
+  border-color: #64748b;
+  transform: translateY(-2px);
+}
+
+.crm-stat-label {
+  color: #94a3b8;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.crm-stat-value {
+  color: #f8fafc;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.crm-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.crm-table-wrapper table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+}
+
+.crm-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.crm-table-head {
+  background: #111827;
+}
+
+.crm-table-head th {
+  padding: 14px 16px;
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 1px solid #273449;
+}
+
+.crm-table-row {
+  border-bottom: 1px solid #1e293b;
+  transition: background-color 0.2s ease;
+}
+
+.crm-table-row:hover {
+  background-color: #111827;
+}
+
+.crm-table-row td {
+  padding: 16px;
+  color: #e2e8f0;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.crm-table-row:last-child {
+  border-bottom: none;
+}
+
+.crm-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.crm-status--new {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.14);
+}
+
+.crm-status--contacted {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.14);
+}
+
+.crm-status--qualified {
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.14);
+}
+
+.crm-status--converted {
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.14);
+}
+
+.crm-status--rejected {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.14);
+}
+
+@media (max-width: 900px) {
+  .crm-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .crm-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .crm-stat-card {
+    padding: 18px;
+  }
+}

@@ -15,6 +15,7 @@ import LegalPage from "./pages/LegalPage";
 import Seo from "./components/layout/Seo";
 import AdminRoute from "./components/admin/AdminRoute";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
+import LeadsTable from "./components/admin/LeadsTable";
 
 function HomePage() {
   return (
@@ -163,7 +164,16 @@ function AdminLoginPage() {
 }
 
 function AdminDashboardPage() {
-  return <main>SimpleFlow CRM — coming soon.</main>;
+  return (
+    <main>
+      <header>
+        <h1>SimpleFlow CRM</h1>
+        <p>Manage your customer inquiries.</p>
+      </header>
+
+      <LeadsTable />
+    </main>
+  );
 }
 
 function App() {
