@@ -7,14 +7,51 @@ type Lead = {
   name: string;
   email: string;
   service: string;
+  message: string;
   status: "new" | "contacted" | "qualified" | "converted" | "rejected";
+  created_at: string;
+};
+
+type LeadActivity = {
+  id: string;
+  lead_id: string;
+  event_type: "status_changed" | "note_added";
+  old_status: Lead["status"] | null;
+  new_status: Lead["status"] | null;
+  description: string | null;
   created_at: string;
 };
 
 export default function LeadsTable() {
   const [leads, setLeads] = useState<Lead[]>([]);
+  const [selectedLead, setSelectedLead] = useState<Lead | null>(null);
+  const [activities, setActivities] = useState<LeadActivity[]>([]);
+  const [activitiesLoading, setActivitiesLoading] = useState(false);
+  const [activitiesError, setActivitiesError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  async function loadActivities(leadId: string) {
+    setActivitiesLoading(true);
+    setActivitiesError(null);
+    setActivities([]);
+
+    const { data, error } = await supabase
+      .from("lead_activities")
+      .select(
+        "id, lead_id, event_type, old_status, new_status, description, created_at",
+      )
+      .eq("lead_id", leadId)
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      setActivitiesError(error.message);
+    } else {
+      setActivities((data ?? []) as LeadActivity[]);
+    }
+
+    setActivitiesLoading(false);
+  }
 
   const stats = {
     total: leads.length,
@@ -29,7 +66,7 @@ export default function LeadsTable() {
     async function loadLeads() {
       const { data, error } = await supabase
         .from("leads")
-        .select("id, name, email, service, status, created_at")
+        .select("id, name, email, service, message, status, created_at")
         .order("created_at", { ascending: false });
 
       if (!active) return;
@@ -105,7 +142,17 @@ export default function LeadsTable() {
           <tbody>
             {leads.map((lead) => (
               <tr key={lead.id} className="crm-table-row">
-                <td>{lead.name}</td>
+                <td>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedLead(lead);
+                      void loadActivities(lead.id);
+                    }}
+                  >
+                    {lead.name}
+                  </button>
+                </td>
                 <td>{lead.email}</td>
                 <td>{lead.service}</td>
                 <td>
@@ -154,6 +201,66 @@ export default function LeadsTable() {
           </tbody>
         </table>
       </div>
+      {selectedLead && (
+        <section className="crm-lead-details">
+          <div>
+            <h2>{selectedLead.name}</h2>
+            <button type="button" onClick={() => setSelectedLead(null)}>
+              Close
+            </button>
+          </div>
+
+          <p>
+            <strong>Email:</strong> {selectedLead.email}
+          </p>
+          <p>
+            <strong>Service:</strong> {selectedLead.service}
+          </p>
+          <p>
+            <strong>Status:</strong> {selectedLead.status}
+          </p>
+
+          <h3>Customer message</h3>
+          <p>{selectedLead.message}</p>
+          <h3>Activity history</h3>
+
+          {activitiesLoading && <p>Loading activity...</p>}
+
+          {activitiesError && (
+            <p role="alert">Could not load activity: {activitiesError}</p>
+          )}
+
+          {!activitiesLoading &&
+            !activitiesError &&
+            activities.length === 0 && <p>No activity yet.</p>}
+
+          {!activitiesLoading && activities.length > 0 && (
+            <ul className="crm-activity-list">
+              {activities.map((activity) => (
+                <li key={activity.id}>
+                  <strong>
+                    {activity.event_type === "status_changed"
+                      ? "Status changed"
+                      : "Note added"}
+                  </strong>
+
+                  {activity.event_type === "status_changed" && (
+                    <p>
+                      {activity.old_status} → {activity.new_status}
+                    </p>
+                  )}
+
+                  {activity.description && <p>{activity.description}</p>}
+
+                  <time dateTime={activity.created_at}>
+                    {new Date(activity.created_at).toLocaleString("de-DE")}
+                  </time>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
     </div>
   );
 }

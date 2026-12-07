@@ -123,6 +123,82 @@
   background: rgba(239, 68, 68, 0.14);
 }
 
+.crm-lead-details {
+  margin-top: 32px;
+  padding: 28px;
+  background: #111827;
+  border: 1px solid #273449;
+  border-radius: 12px;
+}
+
+.crm-lead-details > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.crm-lead-details h2 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 22px;
+}
+
+.crm-lead-details h3 {
+  margin: 24px 0 12px;
+  color: #f8fafc;
+  font-size: 16px;
+}
+
+.crm-lead-details p {
+  color: #cbd5e1;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.crm-lead-details button {
+  padding: 8px 14px;
+  color: #e2e8f0;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.crm-lead-details button:hover {
+  background: #334155;
+}
+
+.crm-activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crm-activity-list li {
+  padding: 16px;
+  background: #0f172a;
+  border: 1px solid #273449;
+  border-radius: 8px;
+}
+
+.crm-activity-list strong {
+  color: #e2e8f0;
+}
+
+.crm-activity-list p {
+  margin: 8px 0;
+}
+
+.crm-activity-list time {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
 @media (max-width: 900px) {
   .crm-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
