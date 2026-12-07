@@ -199,6 +199,55 @@
   font-size: 12px;
 }
 
+.crm-lead-details textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  color: #e2e8f0;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  font: inherit;
+  resize: vertical;
+}
+
+.crm-lead-details textarea:focus {
+  outline: none;
+  border-color: #64748b;
+}
+
+.crm-lead-details button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.crm-notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crm-notes-list li {
+  padding: 16px;
+  background: #0f172a;
+  border: 1px solid #273449;
+  border-radius: 8px;
+}
+
+.crm-notes-list p {
+  margin: 0 0 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.crm-notes-list time {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
 @media (max-width: 900px) {
   .crm-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -22,12 +22,24 @@ type LeadActivity = {
   created_at: string;
 };
 
+type LeadNote = {
+  id: string;
+  lead_id: string;
+  body: string;
+  created_at: string;
+};
+
 export default function LeadsTable() {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [selectedLead, setSelectedLead] = useState<Lead | null>(null);
   const [activities, setActivities] = useState<LeadActivity[]>([]);
   const [activitiesLoading, setActivitiesLoading] = useState(false);
   const [activitiesError, setActivitiesError] = useState<string | null>(null);
+  const [notes, setNotes] = useState<LeadNote[]>([]);
+  const [notesLoading, setNotesLoading] = useState(false);
+  const [notesError, setNotesError] = useState<string | null>(null);
+  const [newNote, setNewNote] = useState("");
+  const [savingNote, setSavingNote] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -51,6 +63,48 @@ export default function LeadsTable() {
     }
 
     setActivitiesLoading(false);
+  }
+
+  async function loadNotes(leadId: string) {
+    setNotesLoading(true);
+    setNotesError(null);
+    setNotes([]);
+
+    const { data, error } = await supabase
+      .from("lead_notes")
+      .select("id, lead_id, body, created_at")
+      .eq("lead_id", leadId)
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      setNotesError(error.message);
+    } else {
+      setNotes((data ?? []) as LeadNote[]);
+    }
+
+    setNotesLoading(false);
+  }
+
+  async function saveNote() {
+    if (!selectedLead || !newNote.trim() || savingNote) return;
+
+    setSavingNote(true);
+    setNotesError(null);
+
+    const { error } = await supabase.from("lead_notes").insert({
+      lead_id: selectedLead.id,
+      body: newNote.trim(),
+    });
+
+    if (error) {
+      setNotesError(error.message);
+    } else {
+      setNewNote("");
+      await loadNotes(selectedLead.id);
+      await loadActivities(selectedLead.id);
+    }
+
+    setSavingNote(false);
   }
 
   const stats = {
@@ -148,6 +202,7 @@ export default function LeadsTable() {
                     onClick={() => {
                       setSelectedLead(lead);
                       void loadActivities(lead.id);
+                      void loadNotes(lead.id);
                     }}
                   >
                     {lead.name}
@@ -222,6 +277,44 @@ export default function LeadsTable() {
 
           <h3>Customer message</h3>
           <p>{selectedLead.message}</p>
+          <h3>Internal notes</h3>
+
+          <textarea
+            value={newNote}
+            onChange={(event) => setNewNote(event.target.value)}
+            placeholder="Write an internal note..."
+            rows={3}
+            maxLength={5000}
+          />
+
+          <button
+            type="button"
+            onClick={() => void saveNote()}
+            disabled={!newNote.trim() || savingNote}
+          >
+            {savingNote ? "Saving..." : "Add note"}
+          </button>
+
+          {notesLoading && <p>Loading notes...</p>}
+
+          {notesError && (
+            <p role="alert">Could not load or save notes: {notesError}</p>
+          )}
+
+          {!notesLoading && notes.length === 0 && <p>No internal notes yet.</p>}
+
+          {!notesLoading && notes.length > 0 && (
+            <ul className="crm-notes-list">
+              {notes.map((note) => (
+                <li key={note.id}>
+                  <p>{note.body}</p>
+                  <time dateTime={note.created_at}>
+                    {new Date(note.created_at).toLocaleString("de-DE")}
+                  </time>
+                </li>
+              ))}
+            </ul>
+          )}
           <h3>Activity history</h3>
 
           {activitiesLoading && <p>Loading activity...</p>}
