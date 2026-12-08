@@ -31,6 +31,7 @@ type LeadNote = {
 
 export default function LeadsTable() {
   const [leads, setLeads] = useState<Lead[]>([]);
+  const [searchQuery, setSearchQuery] = useState("");
   const [selectedLead, setSelectedLead] = useState<Lead | null>(null);
   const [activities, setActivities] = useState<LeadActivity[]>([]);
   const [activitiesLoading, setActivitiesLoading] = useState(false);
@@ -114,6 +115,15 @@ export default function LeadsTable() {
     converted: leads.filter((lead) => lead.status === "converted").length,
   };
 
+  const filteredLeads = leads.filter((lead) => {
+    const query = searchQuery.trim().toLowerCase();
+
+    return (
+      lead.name.toLowerCase().includes(query) ||
+      lead.email.toLowerCase().includes(query)
+    );
+  });
+
   useEffect(() => {
     let active = true;
 
@@ -178,7 +188,17 @@ export default function LeadsTable() {
         </div>
       </section>
 
-      <h2>Customer inquiries ({leads.length})</h2>
+      <h2>Customer inquiries ({filteredLeads.length})</h2>
+
+      <div className="crm-search">
+        <input
+          type="search"
+          value={searchQuery}
+          onChange={(event) => setSearchQuery(event.target.value)}
+          placeholder="Search by name or email..."
+          aria-label="Search leads by name or email"
+        />
+      </div>
 
       <div className="crm-table-wrapper">
         <table className="crm-table">
@@ -194,7 +214,17 @@ export default function LeadsTable() {
           </thead>
 
           <tbody>
-            {leads.map((lead) => (
+            {filteredLeads.length === 0 && (
+              <tr>
+                <td
+                  colSpan={6}
+                  style={{ textAlign: "center", padding: "24px" }}
+                >
+                  No matching leads found.
+                </td>
+              </tr>
+            )}
+            {filteredLeads.map((lead) => (
               <tr key={lead.id} className="crm-table-row">
                 <td>
                   <button
