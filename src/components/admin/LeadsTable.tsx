@@ -34,6 +34,8 @@ export default function LeadsTable() {
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [sortBy, setSortBy] = useState("date");
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 10;
   const [selectedLead, setSelectedLead] = useState<Lead | null>(null);
   const [activities, setActivities] = useState<LeadActivity[]>([]);
   const [activitiesLoading, setActivitiesLoading] = useState(false);
@@ -146,6 +148,14 @@ export default function LeadsTable() {
       }
     });
 
+  const totalPages = Math.ceil(filteredLeads.length / pageSize);
+  const safeCurrentPage = Math.min(currentPage, Math.max(totalPages, 1));
+
+  const paginatedLeads = filteredLeads.slice(
+    (safeCurrentPage - 1) * pageSize,
+    safeCurrentPage * pageSize,
+  );
+
   useEffect(() => {
     let active = true;
 
@@ -216,7 +226,10 @@ export default function LeadsTable() {
         <input
           type="search"
           value={searchQuery}
-          onChange={(event) => setSearchQuery(event.target.value)}
+          onChange={(event) => {
+            setSearchQuery(event.target.value);
+            setCurrentPage(1);
+          }}
           placeholder="Search by name or email..."
           aria-label="Search leads by name or email"
         />
@@ -225,7 +238,10 @@ export default function LeadsTable() {
       <div className="crm-filter">
         <select
           value={statusFilter}
-          onChange={(event) => setStatusFilter(event.target.value)}
+          onChange={(event) => {
+            setStatusFilter(event.target.value);
+            setCurrentPage(1);
+          }}
           aria-label="Filter leads by status"
         >
           <option value="all">All statuses</option>
@@ -273,7 +289,7 @@ export default function LeadsTable() {
                 </td>
               </tr>
             )}
-            {filteredLeads.map((lead) => (
+            {paginatedLeads.map((lead) => (
               <tr key={lead.id} className="crm-table-row">
                 <td>
                   <button
@@ -334,6 +350,29 @@ export default function LeadsTable() {
             ))}
           </tbody>
         </table>
+        <div className="crm-pagination">
+          <button
+            type="button"
+            onClick={() => setCurrentPage((page) => Math.max(page - 1, 1))}
+            disabled={safeCurrentPage <= 1}
+          >
+            Previous
+          </button>
+
+          <span>
+            Page {safeCurrentPage} of {Math.max(totalPages, 1)}
+          </span>
+
+          <button
+            type="button"
+            onClick={() =>
+              setCurrentPage((page) => Math.min(page + 1, totalPages))
+            }
+            disabled={safeCurrentPage >= totalPages}
+          >
+            Next
+          </button>
+        </div>
       </div>
       {selectedLead && (
         <section className="crm-lead-details">

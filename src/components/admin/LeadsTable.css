@@ -317,6 +317,38 @@
   border-color: #64748b;
 }
 
+.crm-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.crm-pagination button {
+  padding: 8px 16px;
+  color: #e2e8f0;
+  background: #111827;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.crm-pagination button:hover:not(:disabled) {
+  background: #1e293b;
+}
+
+.crm-pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.crm-pagination span {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
 @media (max-width: 900px) {
   .crm-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
