@@ -32,6 +32,7 @@ type LeadNote = {
 export default function LeadsTable() {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
   const [selectedLead, setSelectedLead] = useState<Lead | null>(null);
   const [activities, setActivities] = useState<LeadActivity[]>([]);
   const [activitiesLoading, setActivitiesLoading] = useState(false);
@@ -118,10 +119,14 @@ export default function LeadsTable() {
   const filteredLeads = leads.filter((lead) => {
     const query = searchQuery.trim().toLowerCase();
 
-    return (
+    const matchesSearch =
       lead.name.toLowerCase().includes(query) ||
-      lead.email.toLowerCase().includes(query)
-    );
+      lead.email.toLowerCase().includes(query);
+
+    const matchesStatus =
+      statusFilter === "all" || lead.status === statusFilter;
+
+    return matchesSearch && matchesStatus;
   });
 
   useEffect(() => {
@@ -198,6 +203,21 @@ export default function LeadsTable() {
           placeholder="Search by name or email..."
           aria-label="Search leads by name or email"
         />
+      </div>
+
+      <div className="crm-filter">
+        <select
+          value={statusFilter}
+          onChange={(event) => setStatusFilter(event.target.value)}
+          aria-label="Filter leads by status"
+        >
+          <option value="all">All statuses</option>
+          <option value="new">New</option>
+          <option value="contacted">Contacted</option>
+          <option value="qualified">Qualified</option>
+          <option value="converted">Converted</option>
+          <option value="rejected">Rejected</option>
+        </select>
       </div>
 
       <div className="crm-table-wrapper">
