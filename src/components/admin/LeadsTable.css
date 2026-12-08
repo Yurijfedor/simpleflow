@@ -295,6 +295,28 @@
   border-color: #64748b;
 }
 
+.crm-sort {
+  margin: 0 0 24px;
+  max-width: 420px;
+}
+
+.crm-sort select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  color: #e2e8f0;
+  background: #111827;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.crm-sort select:focus {
+  outline: none;
+  border-color: #64748b;
+}
+
 @media (max-width: 900px) {
   .crm-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));

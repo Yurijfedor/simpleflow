@@ -33,6 +33,7 @@ export default function LeadsTable() {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [sortBy, setSortBy] = useState("date");
   const [selectedLead, setSelectedLead] = useState<Lead | null>(null);
   const [activities, setActivities] = useState<LeadActivity[]>([]);
   const [activitiesLoading, setActivitiesLoading] = useState(false);
@@ -116,18 +117,34 @@ export default function LeadsTable() {
     converted: leads.filter((lead) => lead.status === "converted").length,
   };
 
-  const filteredLeads = leads.filter((lead) => {
-    const query = searchQuery.trim().toLowerCase();
+  const filteredLeads = leads
+    .filter((lead) => {
+      const query = searchQuery.trim().toLowerCase();
 
-    const matchesSearch =
-      lead.name.toLowerCase().includes(query) ||
-      lead.email.toLowerCase().includes(query);
+      const matchesSearch =
+        lead.name.toLowerCase().includes(query) ||
+        lead.email.toLowerCase().includes(query);
 
-    const matchesStatus =
-      statusFilter === "all" || lead.status === statusFilter;
+      const matchesStatus =
+        statusFilter === "all" || lead.status === statusFilter;
 
-    return matchesSearch && matchesStatus;
-  });
+      return matchesSearch && matchesStatus;
+    })
+    .sort((a, b) => {
+      switch (sortBy) {
+        case "name":
+          return a.name.localeCompare(b.name);
+
+        case "status":
+          return a.status.localeCompare(b.status);
+
+        case "date":
+        default:
+          return (
+            new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+          );
+      }
+    });
 
   useEffect(() => {
     let active = true;
@@ -217,6 +234,18 @@ export default function LeadsTable() {
           <option value="qualified">Qualified</option>
           <option value="converted">Converted</option>
           <option value="rejected">Rejected</option>
+        </select>
+      </div>
+
+      <div className="crm-sort">
+        <select
+          value={sortBy}
+          onChange={(event) => setSortBy(event.target.value)}
+          aria-label="Sort leads"
+        >
+          <option value="date">Newest first</option>
+          <option value="name">Name (A–Z)</option>
+          <option value="status">Status</option>
         </select>
       </div>
 
