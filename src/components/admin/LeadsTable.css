@@ -349,6 +349,27 @@
   font-size: 14px;
 }
 
+.crm-export-button {
+  padding: 10px 16px;
+  color: #e2e8f0;
+  background: #2563eb;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.crm-export-button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.crm-export-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 @media (max-width: 900px) {
   .crm-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));

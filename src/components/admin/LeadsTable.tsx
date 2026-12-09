@@ -156,6 +156,48 @@ export default function LeadsTable() {
     safeCurrentPage * pageSize,
   );
 
+  const handleExportCsv = () => {
+    const headers = [
+      "Name",
+      "Email",
+      "Service",
+      "Status",
+      "Message",
+      "Created At",
+    ];
+
+    const escapeCsv = (value: string) => `"${value.replace(/"/g, '""')}"`;
+
+    const rows = filteredLeads.map((lead) => [
+      lead.name,
+      lead.email,
+      lead.service,
+      lead.status,
+      lead.message,
+      lead.created_at,
+    ]);
+
+    const csv = [
+      headers.map(escapeCsv).join(","),
+      ...rows.map((row) => row.map(escapeCsv).join(",")),
+    ].join("\r\n");
+
+    const blob = new Blob(["\uFEFF" + csv], {
+      type: "text/csv;charset=utf-8;",
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = `simpleflow-leads-${new Date()
+      .toISOString()
+      .slice(0, 10)}.csv`;
+
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
   useEffect(() => {
     let active = true;
 
@@ -221,6 +263,15 @@ export default function LeadsTable() {
       </section>
 
       <h2>Customer inquiries ({filteredLeads.length})</h2>
+
+      <button
+        type="button"
+        className="crm-export-button"
+        onClick={handleExportCsv}
+        disabled={filteredLeads.length === 0}
+      >
+        Export CSV
+      </button>
 
       <div className="crm-search">
         <input
