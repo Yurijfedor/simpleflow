@@ -29,6 +29,7 @@ function Footer() {
           <h3>{t("footer.legal")}</h3>
           <a href="/impressum">{t("footer.impressum")}</a>
           <a href="/datenschutz">{t("footer.privacy")}</a>
+          <a href="/admin/login">Admin Login</a>
         </div>
       </div>
 
