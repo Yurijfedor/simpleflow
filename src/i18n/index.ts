@@ -6,6 +6,7 @@ const resources = {
     translation: {
       nav: {
         services: "Leistungen",
+        portfolio: "Referenzen",
         process: "So funktioniert es",
         about: "Über uns",
         contact: "Kontakt",
@@ -60,6 +61,39 @@ const resources = {
             detail: "Termine & Buchungen",
           },
         },
+      },
+
+      portfolio: {
+        label: "UNSERE ARBEIT",
+        title: "Digitale Projekte. Echte Lösungen.",
+        description:
+          "Ein Einblick in ausgewählte Websites und digitale Lösungen, die wir entwickelt haben.",
+        items: {
+          vintage: {
+            title: "Vintage Marketplace",
+            category: "E-Commerce",
+            description:
+              "Ein Online-Marktplatz für ausgewählte Vintage-Produkte.",
+          },
+          bestia: {
+            title: "Bestia",
+            category: "Beauty & Wellness",
+            description: "Ein moderner Webauftritt für einen Beauty-Salon.",
+          },
+          wegweiser: {
+            title: "Wegweiser",
+            category: "Digital Guide",
+            description:
+              "Ein digitaler Wegweiser für administrative Verfahren.",
+          },
+          gruenwerk: {
+            title: "GrünWerk Gartenpflege",
+            category: "Gartenpflege",
+            description:
+              "Eine professionelle Website für Gartenpflege und Grünanlagen.",
+          },
+        },
+        viewProject: "Projekt ansehen",
       },
 
       process: {
@@ -180,6 +214,7 @@ const resources = {
     translation: {
       nav: {
         services: "Послуги",
+        portfolio: "Портфоліо",
         process: "Як ми працюємо",
         about: "Про нас",
         contact: "Контакти",
@@ -234,6 +269,37 @@ const resources = {
             detail: "Запис і бронювання",
           },
         },
+      },
+
+      portfolio: {
+        label: "НАШІ РОБОТИ",
+        title: "Цифрові проєкти. Реальні рішення.",
+        description:
+          "Приклади сайтів і цифрових рішень, які ми розробили для різних потреб.",
+        items: {
+          vintage: {
+            title: "Vintage Marketplace",
+            category: "Інтернет-магазин",
+            description: "Онлайн-майданчик для продажу вінтажних товарів.",
+          },
+          bestia: {
+            title: "Bestia",
+            category: "Краса та догляд",
+            description: "Сучасний сайт для салону краси.",
+          },
+          wegweiser: {
+            title: "Wegweiser",
+            category: "Цифровий помічник",
+            description: "Цифровий помічник з адміністративних процедур.",
+          },
+          gruenwerk: {
+            title: "GrünWerk Gartenpflege",
+            category: "Догляд за садом",
+            description:
+              "Професійний сайт компанії з догляду за садами та зеленими зонами.",
+          },
+        },
+        viewProject: "Переглянути проєкт",
       },
 
       process: {

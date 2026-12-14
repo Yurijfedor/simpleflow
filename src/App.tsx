@@ -12,6 +12,7 @@ import AdminRoute from "./components/admin/AdminRoute";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import LeadsTable from "./components/admin/LeadsTable";
 import AdminLoginPage from "./pages/admin/AdminLoginPage";
+import Portfolio from "./components/sections/Portfolio";
 
 function HomePage() {
   return (
@@ -20,6 +21,7 @@ function HomePage() {
       <main>
         <Hero />
         <Services />
+        <Portfolio />
         <Process />
         <About />
         <Contact />

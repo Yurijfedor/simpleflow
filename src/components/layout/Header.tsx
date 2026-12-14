@@ -35,6 +35,9 @@ function Header() {
           <a href="/#services" onClick={closeMenu}>
             {t("nav.services")}
           </a>
+          <a href="/#portfolio" onClick={closeMenu}>
+            {t("nav.portfolio")}
+          </a>
           <a href="/#process" onClick={closeMenu}>
             {t("nav.process")}
           </a>
