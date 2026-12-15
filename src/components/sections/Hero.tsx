@@ -31,7 +31,11 @@ function Hero() {
         <p className="hero-description">{t("hero.description")}</p>
 
         <div className="hero-actions">
-          <a className="button button-primary" href="#contact">
+          <a
+            className="button button-primary"
+            href="#contact"
+            onClick={() => window.dispatchEvent(new Event("simpleflow:start"))}
+          >
             {t("hero.primaryButton")}
             <ArrowRight size={18} />
           </a>

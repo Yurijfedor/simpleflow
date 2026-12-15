@@ -1,0 +1,110 @@
+.simpleflow-start-section {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 90px 6%;
+}
+
+.simpleflow-start-content {
+  position: relative;
+  overflow: hidden;
+  padding: 55px;
+  background:
+    radial-gradient(
+      circle at 90% 15%,
+      rgba(56, 189, 248, 0.13),
+      transparent 35%
+    ),
+    linear-gradient(145deg, #111d30, #0c1524);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.simpleflow-start-content h2 {
+  max-width: 650px;
+  margin: 22px 0 16px;
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.15;
+}
+
+.simpleflow-start-description {
+  max-width: 620px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.simpleflow-start-price {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 28px 0;
+}
+
+.simpleflow-start-price span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.simpleflow-start-price strong {
+  color: var(--accent);
+  font-size: 48px;
+  line-height: 1.1;
+}
+
+.simpleflow-start-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px 30px;
+  max-width: 750px;
+  margin: 30px 0;
+}
+
+.simpleflow-start-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.simpleflow-start-feature svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--teal);
+}
+
+.simpleflow-start-delivery {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 30px 0;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.simpleflow-start-content > .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 760px) {
+  .simpleflow-start-section {
+    padding: 65px 6%;
+  }
+
+  .simpleflow-start-content {
+    padding: 30px 24px;
+  }
+
+  .simpleflow-start-features {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .simpleflow-start-price strong {
+    font-size: 42px;
+  }
+}

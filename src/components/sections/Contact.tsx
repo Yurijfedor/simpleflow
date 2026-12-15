@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, CheckCircle2, Send } from "lucide-react";
 
@@ -10,7 +10,20 @@ function Contact() {
 
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [selectedService, setSelectedService] = useState("");
   const [error, setError] = useState<"rateLimit" | "general" | null>(null);
+
+  useEffect(() => {
+    const handleSimpleFlowStart = () => {
+      setSelectedService("simpleflow-start");
+    };
+
+    window.addEventListener("simpleflow:start", handleSimpleFlowStart);
+
+    return () => {
+      window.removeEventListener("simpleflow:start", handleSimpleFlowStart);
+    };
+  }, []);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -75,6 +88,7 @@ function Contact() {
   const resetForm = () => {
     setSubmitted(false);
     setError(null);
+    setSelectedService("");
   };
 
   return (
@@ -194,7 +208,8 @@ function Contact() {
               <select
                 id="contact-service"
                 name="service"
-                defaultValue=""
+                value={selectedService}
+                onChange={(event) => setSelectedService(event.target.value)}
                 required
               >
                 <option value="" disabled>
@@ -202,6 +217,9 @@ function Contact() {
                 </option>
                 <option value="website">
                   {t("contact.form.services.website")}
+                </option>
+                <option value="simpleflow-start">
+                  {t("contact.form.services.simpleflowStart")}
                 </option>
                 <option value="automation">
                   {t("contact.form.services.automation")}

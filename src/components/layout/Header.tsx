@@ -69,7 +69,14 @@ function Header() {
             </button>
           </div>
 
-          <a className="header-cta" href="/#contact" onClick={closeMenu}>
+          <a
+            className="header-cta"
+            href="/#contact"
+            onClick={() => {
+              window.dispatchEvent(new Event("simpleflow:start"));
+              closeMenu();
+            }}
+          >
             {t("nav.cta")}
             <ArrowUpRight size={16} />
           </a>

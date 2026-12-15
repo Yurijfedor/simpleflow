@@ -10,7 +10,7 @@ const resources = {
         process: "So funktioniert es",
         about: "Über uns",
         contact: "Kontakt",
-        cta: "Projekt besprechen",
+        cta: "Website ab 99 €",
       },
       hero: {
         label: "DIGITAL SOLUTIONS FOR SMALL BUSINESS",
@@ -19,7 +19,7 @@ const resources = {
         titleEnd: "Mehr Geschäft.",
         description:
           "Wir entwickeln moderne Websites, intelligente Automatisierungen und praktische KI-Lösungen, die Ihren Arbeitsalltag einfacher machen.",
-        primaryButton: "Projekt besprechen",
+        primaryButton: "Website ab 99 €",
         secondaryButton: "Unsere Leistungen",
         visualLabel: "AUTOMATISIERUNG AKTIV",
         visualTitle: "Neue Kundenanfrage",
@@ -29,6 +29,19 @@ const resources = {
         stepThree: "E-Mail gesendet",
         status: "Abgeschlossen",
         time: "Verarbeitet in 2 Sekunden",
+      },
+      simpleflowStart: {
+        label: "DEIN EINSTIEG INS INTERNET",
+        title: "Dein Business verdient eine eigene Website.",
+        description:
+          "Deine professionelle digitale Visitenkarte. Modern, mobiloptimiert und ohne großes Budget.",
+        priceLabel: "Deine eigene Website ab",
+        featureOne: "Individuelles, modernes Design",
+        featureTwo: "Bis zu 4 Leistungen und 6 Fotos",
+        featureThree: "Kontakte, WhatsApp und Google Maps",
+        featureFour: "Optimiert für Smartphone und Desktop",
+        delivery: "Fertig in nur 5 Werktagen",
+        button: "Jetzt Website bestellen",
       },
       services: {
         label: "WAS WIR ANBIETEN",
@@ -156,6 +169,7 @@ const resources = {
             ai: "AI Assistant",
             booking: "Smart Booking",
             other: "Etwas anderes",
+            simpleflowStart: "SimpleFlow Start – Website ab 99 €",
           },
           message: "Ihre Nachricht",
           messagePlaceholder:
@@ -218,7 +232,7 @@ const resources = {
         process: "Як ми працюємо",
         about: "Про нас",
         contact: "Контакти",
-        cta: "Обговорити проєкт",
+        cta: "Сайт від 99 €",
       },
       hero: {
         label: "DIGITAL SOLUTIONS FOR SMALL BUSINESS",
@@ -227,7 +241,7 @@ const resources = {
         titleEnd: "Більше бізнесу.",
         description:
           "Ми створюємо сучасні сайти, розумну автоматизацію та практичні AI-рішення, які спрощують щоденну роботу вашого бізнесу.",
-        primaryButton: "Обговорити проєкт",
+        primaryButton: "Сайт від 99 €",
         secondaryButton: "Наші послуги",
         visualLabel: "АВТОМАТИЗАЦІЯ АКТИВНА",
         visualTitle: "Нова заявка від клієнта",
@@ -237,6 +251,19 @@ const resources = {
         stepThree: "Лист надіслано",
         status: "Завершено",
         time: "Оброблено за 2 секунди",
+      },
+      simpleflowStart: {
+        label: "ТВІЙ СТАРТ В ІНТЕРНЕТІ",
+        title: "Твій бізнес заслуговує на власний сайт.",
+        description:
+          "Твоя професійна цифрова візитка. Сучасна, адаптована для смартфонів і без великого бюджету.",
+        priceLabel: "Твій власний сайт від",
+        featureOne: "Індивідуальний сучасний дизайн",
+        featureTwo: "До 4 послуг і 6 фотографій",
+        featureThree: "Контакти, WhatsApp і Google Maps",
+        featureFour: "Оптимізація для смартфонів і комп'ютерів",
+        delivery: "Готовий лише за 5 робочих днів",
+        button: "Замовити сайт",
       },
       services: {
         label: "НАШІ ПОСЛУГИ",
@@ -361,6 +388,7 @@ const resources = {
             ai: "AI Assistant",
             booking: "Smart Booking",
             other: "Інше",
+            simpleflowStart: "SimpleFlow Start – сайт від 99 €",
           },
           message: "Ваше повідомлення",
           messagePlaceholder: "Коротко опишіть ваш проєкт або ідею ...",
