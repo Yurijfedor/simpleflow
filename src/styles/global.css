@@ -169,6 +169,7 @@ main {
 /* HERO */
 
 .hero-section {
+  position: relative;
   max-width: 1320px;
   min-height: 660px;
   margin: 0 auto;
@@ -177,6 +178,16 @@ main {
   grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
   gap: 60px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 12, 24, 0.94) 0%,
+      rgba(5, 12, 24, 0.82) 40%,
+      rgba(5, 12, 24, 0.35) 100%
+    ),
+    linear-gradient(0deg, rgba(5, 12, 24, 0.35), transparent 45%),
+    url("/images/hero-background.png") center / cover no-repeat;
 }
 
 .hero-content {
@@ -294,7 +305,7 @@ main {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 470px;
+  max-width: 420px;
   padding: 23px;
   background: linear-gradient(145deg, #14243a, #0d1728);
   border: 1px solid rgba(125, 211, 252, 0.2);
