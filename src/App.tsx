@@ -14,11 +14,13 @@ import LeadsTable from "./components/admin/LeadsTable";
 import AdminLoginPage from "./pages/admin/AdminLoginPage";
 import Portfolio from "./components/sections/Portfolio";
 import SimpleFlowStart from "./components/sections/SimpleFlowStart";
+import ParticleBackground from "./components/layout/ParticleBackground";
 
 function HomePage() {
   return (
     <>
       <Header />
+      <ParticleBackground />
       <main>
         <Hero />
         <SimpleFlowStart />
