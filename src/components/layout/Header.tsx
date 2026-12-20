@@ -1,9 +1,12 @@
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 function Header() {
   const { t, i18n } = useTranslation();
+  const { pathname } = useLocation();
+  const isMarketingPage = pathname === "/marketing";
   const [menuOpen, setMenuOpen] = useState(false);
 
   const changeLanguage = (language: "de" | "uk") => {
@@ -34,6 +37,9 @@ function Header() {
         <nav className="main-nav">
           <a href="/#services" onClick={closeMenu}>
             {t("nav.services")}
+          </a>
+          <a href="/marketing" onClick={closeMenu}>
+            {t("nav.marketing")}
           </a>
           <a href="/#portfolio" onClick={closeMenu}>
             {t("nav.portfolio")}
@@ -71,13 +77,17 @@ function Header() {
 
           <a
             className="header-cta"
-            href="/#contact"
+            href={
+              isMarketingPage ? "/marketing#marketing-contact" : "/#contact"
+            }
             onClick={() => {
-              window.dispatchEvent(new Event("simpleflow:start"));
+              if (!isMarketingPage) {
+                window.dispatchEvent(new Event("simpleflow:start"));
+              }
               closeMenu();
             }}
           >
-            {t("nav.cta")}
+            {isMarketingPage ? t("marketing.hero.primaryButton") : t("nav.cta")}
             <ArrowUpRight size={16} />
           </a>
         </div>

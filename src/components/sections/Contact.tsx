@@ -5,12 +5,16 @@ import { ArrowRight, CheckCircle2, Send } from "lucide-react";
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
-function Contact() {
+interface ContactProps {
+  defaultService?: string;
+}
+
+function Contact({ defaultService = "" }: ContactProps) {
   const { t } = useTranslation();
 
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [selectedService, setSelectedService] = useState("");
+  const [selectedService, setSelectedService] = useState(defaultService);
   const [error, setError] = useState<"rateLimit" | "general" | null>(null);
 
   useEffect(() => {
@@ -217,6 +221,9 @@ function Contact() {
                 </option>
                 <option value="website">
                   {t("contact.form.services.website")}
+                </option>
+                <option value="marketing">
+                  {t("contact.form.services.marketing")}
                 </option>
                 <option value="simpleflow-start">
                   {t("contact.form.services.simpleflowStart")}

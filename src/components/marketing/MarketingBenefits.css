@@ -1,0 +1,87 @@
+.marketing-benefits {
+  padding: 100px 8%;
+  background: rgba(16, 26, 43, 0.45);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.marketing-benefits__heading {
+  max-width: 680px;
+  margin-bottom: 55px;
+}
+
+.marketing-benefits__eyebrow {
+  margin-bottom: 18px;
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.marketing-benefits__heading h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+
+.marketing-benefits__heading p {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.marketing-benefits__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.marketing-benefits__item {
+  padding: 10px 0;
+}
+
+.marketing-benefits__icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 24px;
+  border: 1px solid rgba(45, 212, 191, 0.25);
+  border-radius: 13px;
+  background: rgba(45, 212, 191, 0.07);
+  color: var(--teal);
+}
+
+.marketing-benefits__item h3 {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: 18px;
+}
+
+.marketing-benefits__item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+@media (max-width: 1000px) {
+  .marketing-benefits__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .marketing-benefits {
+    padding: 75px 6%;
+  }
+
+  .marketing-benefits__grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+}

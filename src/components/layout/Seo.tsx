@@ -11,19 +11,24 @@ function Seo() {
 
     const isImpressum = pathname === "/impressum";
     const isPrivacy = pathname === "/datenschutz";
+    const isMarketing = pathname === "/marketing";
     const isLegal = isImpressum || isPrivacy;
 
     const title = isImpressum
       ? t("seo.impressumTitle")
       : isPrivacy
         ? t("seo.privacyTitle")
-        : t("seo.title");
+        : isMarketing
+          ? t("seo.marketingTitle")
+          : t("seo.title");
 
     const description = isImpressum
       ? t("seo.impressumDescription")
       : isPrivacy
         ? t("seo.privacyDescription")
-        : t("seo.description");
+        : isMarketing
+          ? t("seo.marketingDescription")
+          : t("seo.description");
 
     document.documentElement.lang = language;
     document.title = title;

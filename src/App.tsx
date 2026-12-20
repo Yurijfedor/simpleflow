@@ -15,6 +15,7 @@ import AdminLoginPage from "./pages/admin/AdminLoginPage";
 import Portfolio from "./components/sections/Portfolio";
 import SimpleFlowStart from "./components/sections/SimpleFlowStart";
 import ParticleBackground from "./components/layout/ParticleBackground";
+import MarketingPage from "./pages/MarketingPage";
 
 function HomePage() {
   return (
@@ -54,6 +55,7 @@ function App() {
       <Seo />
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/marketing" element={<MarketingPage />} />
         <Route path="/impressum" element={<LegalPage />} />
         <Route path="/datenschutz" element={<LegalPage />} />
 

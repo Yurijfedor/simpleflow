@@ -20,6 +20,7 @@ function Footer() {
         <div className="footer-column">
           <h3>{t("footer.navigation")}</h3>
           <a href="/#services">{t("nav.services")}</a>
+          <a href="/marketing">{t("nav.marketing")}</a>
           <a href="/#process">{t("nav.process")}</a>
           <a href="/#about">{t("nav.about")}</a>
           <a href="/#contact">{t("footer.contact")}</a>

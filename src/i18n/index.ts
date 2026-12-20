@@ -6,6 +6,7 @@ const resources = {
     translation: {
       nav: {
         services: "Leistungen",
+        marketing: "Marketing",
         portfolio: "Referenzen",
         process: "So funktioniert es",
         about: "Über uns",
@@ -43,6 +44,148 @@ const resources = {
         delivery: "Fertig in nur 5 Werktagen",
         button: "Jetzt Website bestellen",
       },
+
+      marketing: {
+        hero: {
+          label: "DIGITALES MARKETING FÜR LOKALE UNTERNEHMEN",
+          titleStart: "Mehr Sichtbarkeit.",
+          titleAccent: "Mehr Anfragen. Mehr Kunden.",
+          description:
+            "Wir verbinden Website, digitales Marketing und intelligente Automatisierung zu einem System, das lokale Unternehmen dabei unterstützt, mehr Kunden zu gewinnen.",
+          primaryButton: "Projekt besprechen",
+          secondaryButton: "Unsere Leistungen",
+          note: "Für kleine und lokale Unternehmen in Deutschland.",
+          visualLabel: "DAS SIMPLEFLOW SYSTEM",
+          visualTitle: "Vom ersten Kontakt zur Kundenanfrage",
+          stepOne: "Sichtbarkeit",
+          stepTwo: "Website",
+          stepThree: "Anfrage",
+          visualFooter: "Web · Marketing · Automation",
+        },
+
+        services: {
+          label: "UNSERE MARKETING-LEISTUNGEN",
+          title: "Alles, was Ihr Unternehmen online voranbringt.",
+          description:
+            "Wir verbinden verschiedene Marketingkanäle zu einer durchdachten Strategie, die Ihre Sichtbarkeit stärkt und mehr qualifizierte Kundenanfragen ermöglicht.",
+          more: "Mehr erfahren",
+          items: {
+            content: {
+              title: "Social Media & Content",
+              description:
+                "Professionelle Inhalte und regelmäßige Beiträge, die Ihr Unternehmen sichtbar machen und Vertrauen bei potenziellen Kunden aufbauen.",
+            },
+            google: {
+              title: "Google Business Profile",
+              description:
+                "Optimierung Ihres Unternehmensprofils, damit lokale Kunden Sie leichter finden und direkt Kontakt aufnehmen können.",
+            },
+            seo: {
+              title: "SEO & Online-Sichtbarkeit",
+              description:
+                "Suchmaschinenoptimierung und relevante Inhalte, damit Ihr Unternehmen bei Google besser gefunden wird.",
+            },
+            analytics: {
+              title: "Kampagnen & Analytics",
+              description:
+                "Planung, Auswertung und Optimierung digitaler Marketingmaßnahmen auf Basis nachvollziehbarer Kennzahlen.",
+            },
+            automation: {
+              title: "Marketing Automation",
+              description:
+                "Automatisierte Abläufe für Anfragen, Kommunikation und wiederkehrende Marketingaufgaben.",
+            },
+          },
+        },
+
+        system: {
+          label: "DAS SIMPLEFLOW SYSTEM",
+          title: "Aus Sichtbarkeit werden Kundenanfragen.",
+          description:
+            "Die einzelnen Maßnahmen greifen ineinander. So entsteht ein durchgängiger Weg vom ersten Kontakt bis zur konkreten Anfrage.",
+          stages: {
+            marketing: {
+              title: "Marketing",
+              description:
+                "Wir machen Ihr Unternehmen sichtbar und erreichen potenzielle Kunden über relevante digitale Kanäle.",
+            },
+            web: {
+              title: "Website",
+              description:
+                "Eine professionelle Website informiert, schafft Vertrauen und macht den nächsten Schritt einfach.",
+            },
+            automation: {
+              title: "Automation",
+              description:
+                "Anfragen werden strukturiert erfasst und die nächsten Kommunikationsschritte unterstützt.",
+            },
+          },
+          result: {
+            title: "Kundenanfrage",
+            description:
+              "Aus Interesse wird eine konkrete Kontaktaufnahme mit Ihrem Unternehmen.",
+          },
+        },
+
+        process: {
+          label: "UNSER VORGEHEN",
+          title: "Ein klarer Prozess. Messbare Entwicklung.",
+          description:
+            "Wir arbeiten strukturiert und transparent. Jede Maßnahme hat ein klares Ziel und wird regelmäßig überprüft.",
+          steps: {
+            analysis: {
+              title: "Analyse",
+              description:
+                "Wir lernen Ihr Unternehmen, Ihre Zielgruppe und Ihre aktuelle Online-Präsenz kennen.",
+            },
+            strategy: {
+              title: "Strategie",
+              description:
+                "Wir entwickeln einen passenden Maßnahmenplan mit klaren Prioritäten und realistischen Zielen.",
+            },
+            implementation: {
+              title: "Umsetzung",
+              description:
+                "Wir setzen die vereinbarten Maßnahmen um – von Inhalten und Website bis zu Automatisierungen.",
+            },
+            optimization: {
+              title: "Optimierung",
+              description:
+                "Wir beobachten die Ergebnisse, werten Kennzahlen aus und verbessern die Maßnahmen Schritt für Schritt.",
+            },
+          },
+        },
+
+        benefits: {
+          label: "IHR MEHRWERT",
+          title: "Mehr als nur Online-Präsenz.",
+          description:
+            "Wir schaffen eine digitale Grundlage, die Ihren Arbeitsalltag erleichtert und Ihr Unternehmen nachhaltig unterstützt.",
+          items: {
+            visibility: {
+              title: "Mehr Sichtbarkeit",
+              description:
+                "Ihr Unternehmen wird dort präsent, wo potenzielle Kunden nach Ihren Leistungen suchen.",
+            },
+            customers: {
+              title: "Mehr qualifizierte Anfragen",
+              description:
+                "Eine klare digitale Präsenz hilft Interessenten, Vertrauen aufzubauen und Kontakt aufzunehmen.",
+            },
+            time: {
+              title: "Weniger manueller Aufwand",
+              description:
+                "Automatisierte Abläufe reduzieren wiederkehrende Aufgaben und schaffen mehr Zeit für Ihr Kerngeschäft.",
+            },
+            control: {
+              title: "Nachvollziehbare Ergebnisse",
+              description:
+                "Sie behalten wichtige Kennzahlen im Blick und erkennen, welche Maßnahmen Wirkung zeigen.",
+            },
+          },
+        },
+      },
+
       services: {
         label: "WAS WIR ANBIETEN",
         title: "Digitale Lösungen, die Arbeit abnehmen.",
@@ -165,6 +308,7 @@ const resources = {
           servicePlaceholder: "Bitte auswählen",
           services: {
             website: "Smart Website",
+            marketing: "Digitales Marketing",
             automation: "Business Automation",
             ai: "AI Assistant",
             booking: "Smart Booking",
@@ -216,6 +360,10 @@ const resources = {
         title: "SimpleFlow – Digitale Lösungen für kleine Unternehmen",
         description:
           "Moderne Websites, intelligente Automatisierung und praktische KI-Lösungen für kleine Unternehmen. Einfach, klar und effizient.",
+        marketingTitle:
+          "Digitales Marketing für lokale Unternehmen – SimpleFlow",
+        marketingDescription:
+          "Mehr Sichtbarkeit, qualifizierte Kundenanfragen und effiziente Prozesse. SimpleFlow verbindet Web, Marketing und Automation für lokale Unternehmen.",
         impressumTitle: "Impressum – SimpleFlow",
         impressumDescription:
           "Rechtliche Anbieterinformationen von SimpleFlow.",
@@ -228,6 +376,7 @@ const resources = {
     translation: {
       nav: {
         services: "Послуги",
+        marketing: "Маркетинг",
         portfolio: "Портфоліо",
         process: "Як ми працюємо",
         about: "Про нас",
@@ -265,6 +414,148 @@ const resources = {
         delivery: "Готовий лише за 5 робочих днів",
         button: "Замовити сайт",
       },
+
+      marketing: {
+        hero: {
+          label: "ЦИФРОВИЙ МАРКЕТИНГ ДЛЯ ЛОКАЛЬНОГО БІЗНЕСУ",
+          titleStart: "Більше видимості.",
+          titleAccent: "Більше заявок. Більше клієнтів.",
+          description:
+            "Ми об'єднуємо сайт, цифровий маркетинг та інтелектуальну автоматизацію в єдину систему, яка допомагає локальному бізнесу залучати більше клієнтів.",
+          primaryButton: "Обговорити проєкт",
+          secondaryButton: "Наші послуги",
+          note: "Для малого та локального бізнесу в Німеччині.",
+          visualLabel: "СИСТЕМА SIMPLEFLOW",
+          visualTitle: "Від першого контакту до заявки",
+          stepOne: "Видимість",
+          stepTwo: "Сайт",
+          stepThree: "Заявка",
+          visualFooter: "Web · Marketing · Automation",
+        },
+
+        services: {
+          label: "НАШІ МАРКЕТИНГОВІ ПОСЛУГИ",
+          title: "Усе, що допомагає вашому бізнесу розвиватися онлайн.",
+          description:
+            "Ми об'єднуємо різні маркетингові канали в продуману стратегію, яка підвищує видимість вашого бізнесу та допомагає отримувати більше якісних звернень.",
+          more: "Дізнатися більше",
+          items: {
+            content: {
+              title: "Соціальні мережі та контент",
+              description:
+                "Професійний контент і регулярні публікації, які підвищують видимість бізнесу та формують довіру потенційних клієнтів.",
+            },
+            google: {
+              title: "Google Business Profile",
+              description:
+                "Оптимізація профілю компанії, щоб місцеві клієнти могли легше знаходити вас і безпосередньо зв'язуватися з вами.",
+            },
+            seo: {
+              title: "SEO та онлайн-видимість",
+              description:
+                "Пошукова оптимізація та релевантний контент, щоб ваш бізнес краще знаходили в Google.",
+            },
+            analytics: {
+              title: "Кампанії та аналітика",
+              description:
+                "Планування, оцінювання й оптимізація цифрового маркетингу на основі зрозумілих показників.",
+            },
+            automation: {
+              title: "Маркетингова автоматизація",
+              description:
+                "Автоматизація обробки звернень, комунікації та регулярних маркетингових завдань.",
+            },
+          },
+        },
+
+        system: {
+          label: "СИСТЕМА SIMPLEFLOW",
+          title: "Від видимості до звернень клієнтів.",
+          description:
+            "Усі інструменти працюють разом, створюючи послідовний шлях від першого контакту до конкретного звернення.",
+          stages: {
+            marketing: {
+              title: "Маркетинг",
+              description:
+                "Ми підвищуємо видимість вашого бізнесу та залучаємо потенційних клієнтів через відповідні цифрові канали.",
+            },
+            web: {
+              title: "Вебсайт",
+              description:
+                "Професійний сайт інформує, формує довіру та допомагає клієнту зробити наступний крок.",
+            },
+            automation: {
+              title: "Автоматизація",
+              description:
+                "Звернення системно фіксуються, а подальші кроки комунікації стають простішими.",
+            },
+          },
+          result: {
+            title: "Звернення клієнта",
+            description:
+              "Зацікавленість перетворюється на конкретний контакт із вашою компанією.",
+          },
+        },
+
+        process: {
+          label: "НАШ ПІДХІД",
+          title: "Зрозумілий процес. Вимірюваний розвиток.",
+          description:
+            "Ми працюємо системно та прозоро. Кожен захід має чітку мету й регулярно оцінюється.",
+          steps: {
+            analysis: {
+              title: "Аналіз",
+              description:
+                "Ми знайомимося з вашим бізнесом, цільовою аудиторією та поточною присутністю в інтернеті.",
+            },
+            strategy: {
+              title: "Стратегія",
+              description:
+                "Розробляємо відповідний план дій із чіткими пріоритетами та реалістичними цілями.",
+            },
+            implementation: {
+              title: "Реалізація",
+              description:
+                "Виконуємо узгоджені заходи — від контенту й сайту до автоматизації.",
+            },
+            optimization: {
+              title: "Оптимізація",
+              description:
+                "Відстежуємо результати, аналізуємо показники та поступово вдосконалюємо заходи.",
+            },
+          },
+        },
+
+        benefits: {
+          label: "ВАША ВИГОДА",
+          title: "Більше, ніж просто присутність в інтернеті.",
+          description:
+            "Ми створюємо цифрову основу, яка полегшує щоденну роботу та допомагає вашому бізнесу стабільно розвиватися.",
+          items: {
+            visibility: {
+              title: "Більше видимості",
+              description:
+                "Ваш бізнес присутній саме там, де потенційні клієнти шукають потрібні їм послуги.",
+            },
+            customers: {
+              title: "Більше якісних звернень",
+              description:
+                "Чітка цифрова присутність допомагає зацікавленим людям сформувати довіру та зв'язатися з вами.",
+            },
+            time: {
+              title: "Менше ручної роботи",
+              description:
+                "Автоматизовані процеси скорочують повторювані завдання та звільняють час для основної діяльності.",
+            },
+            control: {
+              title: "Зрозумілі результати",
+              description:
+                "Ви контролюєте важливі показники та бачите, які заходи дають результат.",
+            },
+          },
+        },
+      },
+
       services: {
         label: "НАШІ ПОСЛУГИ",
         title: "Цифрові рішення, які звільняють час.",
@@ -384,6 +675,7 @@ const resources = {
           servicePlaceholder: "Оберіть послугу",
           services: {
             website: "Smart Website",
+            marketing: "Цифровий маркетинг",
             automation: "Business Automation",
             ai: "AI Assistant",
             booking: "Smart Booking",
@@ -434,6 +726,10 @@ const resources = {
         title: "SimpleFlow – Цифрові рішення для малого бізнесу",
         description:
           "Сучасні сайти, розумна автоматизація та практичні AI-рішення для малого бізнесу. Просто, зрозуміло та ефективно.",
+        marketingTitle:
+          "Цифровий маркетинг для локального бізнесу – SimpleFlow",
+        marketingDescription:
+          "Більше видимості, якісних звернень і ефективні процеси. SimpleFlow об'єднує сайти, маркетинг та автоматизацію для локального бізнесу.",
         impressumTitle: "Вихідні дані – SimpleFlow",
         impressumDescription: "Юридична інформація про SimpleFlow.",
         privacyTitle: "Політика конфіденційності – SimpleFlow",
