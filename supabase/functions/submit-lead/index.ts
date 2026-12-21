@@ -29,6 +29,7 @@ async function hashIp(ip: string, secret: string): Promise<string> {
 const ALLOWED_SERVICES = [
   "website",
   "simpleflow-start",
+  "marketing",
   "automation",
   "ai",
   "booking",
