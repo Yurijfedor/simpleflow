@@ -1,0 +1,68 @@
+.pricing-page {
+  position: relative;
+  min-height: 420px;
+  padding: 110px 8% 75px;
+}
+
+.pricing-page__intro {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.pricing-page__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 26px;
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.pricing-page__eyebrow span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 12px var(--teal);
+}
+
+.pricing-page h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(44px, 5.5vw, 68px);
+  line-height: 1.08;
+  letter-spacing: -3px;
+  font-weight: 750;
+}
+
+.pricing-page__description {
+  max-width: 680px;
+  margin: 28px 0 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+@media (max-width: 900px) {
+  .pricing-page {
+    padding: 85px 6% 65px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pricing-page {
+    padding: 65px 6% 55px;
+  }
+
+  .pricing-page h1 {
+    font-size: 43px;
+    letter-spacing: -2px;
+  }
+
+  .pricing-page__description {
+    font-size: 15px;
+  }
+}

@@ -7,14 +7,16 @@ const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
 interface ContactProps {
   defaultService?: string;
+  defaultMessage?: string;
 }
 
-function Contact({ defaultService = "" }: ContactProps) {
+function Contact({ defaultService = "", defaultMessage = "" }: ContactProps) {
   const { t } = useTranslation();
 
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [selectedService, setSelectedService] = useState(defaultService);
+  const [message, setMessage] = useState(defaultMessage);
   const [error, setError] = useState<"rateLimit" | "general" | null>(null);
 
   useEffect(() => {
@@ -92,7 +94,8 @@ function Contact({ defaultService = "" }: ContactProps) {
   const resetForm = () => {
     setSubmitted(false);
     setError(null);
-    setSelectedService("");
+    setSelectedService(defaultService);
+    setMessage(defaultMessage);
   };
 
   return (
@@ -249,6 +252,8 @@ function Contact({ defaultService = "" }: ContactProps) {
               <textarea
                 id="contact-message"
                 name="message"
+                value={message}
+                onChange={(event) => setMessage(event.target.value)}
                 placeholder={t("contact.form.messagePlaceholder")}
                 rows={5}
                 required

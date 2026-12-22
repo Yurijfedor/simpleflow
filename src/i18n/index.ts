@@ -186,6 +186,186 @@ const resources = {
         },
       },
 
+      pricing: {
+        label: "INDIVIDUELLE DIGITALE LÖSUNGEN",
+        title: "Stelle dein eigenes Paket zusammen.",
+        description:
+          "Wähle die Leistungen, die dein Unternehmen benötigt. Du erhältst eine transparente Kostenübersicht.",
+        directions: {
+          web: "Web & Websites",
+          marketing: "Digitales Marketing",
+          automation: "Automatisierung & KI",
+        },
+        summary: "Deine Auswahl",
+        oneTime: "Einmalige Kosten",
+        monthly: "Monatliche Kosten",
+        individual: "Individuelles Angebot",
+        individualNote:
+          "Der Preis wird nach Besprechung deines Projekts ermittelt.",
+        continue: "Projekt anfragen",
+        selected: "Ausgewählt",
+        select: "Auswählen",
+        packagesTitle: "Pakete",
+        servicesTitle: "Einzelne Leistungen",
+        options: {
+          simpleflowStart: {
+            name: "SimpleFlow Start",
+            description: "Professionelle One-Page-Website für den Einstieg.",
+          },
+          managedSupport: {
+            name: "Managed Support",
+            description:
+              "Technische Betreuung und Unterstützung deiner Website.",
+          },
+          additionalPage: {
+            name: "Zusätzliche Unterseite",
+            description:
+              "Erweiterung deiner Website um eine weitere Inhaltsseite.",
+          },
+          multilingual: {
+            name: "Mehrsprachige Website",
+            description: "Deine Website in mehreren Sprachen.",
+          },
+          contactForm: {
+            name: "Erweitertes Kontaktformular",
+            description:
+              "Individuelle Formulare mit zusätzlichen Feldern und Funktionen.",
+          },
+          seoBasic: {
+            name: "SEO Basic",
+            description:
+              "Grundlegende Suchmaschinenoptimierung deiner Website.",
+          },
+          database: {
+            name: "Datenbankintegration",
+            description: "Speicherung und Verwaltung deiner Geschäftsdaten.",
+          },
+          authentication: {
+            name: "Benutzerauthentifizierung",
+            description: "Sicherer Login und Benutzerkonten.",
+          },
+          booking: {
+            name: "Online-Buchung",
+            description: "Online-Terminbuchung für deine Kunden.",
+          },
+          api: {
+            name: "API-Integration",
+            description: "Verbindung deiner Website mit externen Diensten.",
+          },
+          customerDashboard: {
+            name: "Kunden-Dashboard",
+            description: "Geschützter Bereich für deine Kunden.",
+          },
+          crm: {
+            name: "CRM-System",
+            description: "Zentrale Verwaltung deiner Kunden und Anfragen.",
+          },
+          adminDashboard: {
+            name: "Admin-Dashboard",
+            description: "Zentrale Verwaltung deiner digitalen Anwendung.",
+          },
+          customApp: {
+            name: "Individuelle Web-App",
+            description: "Maßgeschneiderte Webanwendung für dein Unternehmen.",
+          },
+          contentCreation: {
+            name: "Content-Erstellung",
+            description:
+              "Professionelle Texte und visuelle Inhalte für dein Unternehmen.",
+          },
+          contentPlan: {
+            name: "Content-Plan",
+            description:
+              "Strukturierter Redaktionsplan für deine Social-Media-Kanäle.",
+          },
+          socialMedia: {
+            name: "Social Media Management",
+            description:
+              "Planung, Veröffentlichung und Betreuung deiner Social-Media-Inhalte.",
+          },
+          googleBusiness: {
+            name: "Google Business Profile",
+            description:
+              "Einrichtung und Optimierung deines Google-Unternehmensprofils.",
+          },
+          localSeo: {
+            name: "Local SEO",
+            description:
+              "Optimierung deiner lokalen Sichtbarkeit in Suchmaschinen.",
+          },
+          marketingAnalytics: {
+            name: "Marketing Analytics",
+            description:
+              "Analyse deiner Marketingaktivitäten und relevanter Kennzahlen.",
+          },
+          videoProduction: {
+            name: "Video Content Production",
+            description:
+              "Erstellung und Bearbeitung professioneller Videos für Social Media.",
+          },
+          aiAssistant: {
+            name: "KI-Assistent",
+            description:
+              "Ein intelligenter Assistent für wiederkehrende Kundenanfragen und Aufgaben.",
+          },
+          aiContent: {
+            name: "KI-Content-Generierung",
+            description:
+              "Automatische Erstellung von Texten und Inhalten mit KI.",
+          },
+          workflow: {
+            name: "Workflow-Automatisierung",
+            description: "Automatisierung wiederkehrender Geschäftsabläufe.",
+          },
+          leadAutomation: {
+            name: "Lead-Automatisierung",
+            description:
+              "Automatische Erfassung und Verarbeitung von Kundenanfragen.",
+          },
+          systemIntegrations: {
+            name: "Systemintegrationen",
+            description:
+              "Verbindung verschiedener Anwendungen und digitaler Systeme.",
+          },
+          managedAutomation: {
+            name: "Managed Automation",
+            description:
+              "Laufende Betreuung, Überwachung und Optimierung deiner Automatisierungen.",
+          },
+        },
+        packages: {
+          marketingBasic: {
+            name: "Marketing Basic",
+            description:
+              "Der Einstieg in eine regelmäßige Social-Media-Präsenz.",
+          },
+          marketingStandard: {
+            name: "Marketing Standard",
+            description:
+              "Mehr Sichtbarkeit mit zusätzlichen Marketingmaßnahmen.",
+          },
+          marketingPro: {
+            name: "Marketing Pro",
+            description:
+              "Umfassende Marketingbetreuung für kontinuierliches Wachstum.",
+          },
+          automationBasic: {
+            name: "Automation Basic",
+            description:
+              "Eine einfache Automatisierung für einen Geschäftsprozess.",
+          },
+          automationStandard: {
+            name: "Automation Standard",
+            description:
+              "Mehrere verbundene Automatisierungen und Integrationen.",
+          },
+          automationPro: {
+            name: "Automation Pro",
+            description:
+              "Eine umfassende Lösung mit KI, Integrationen und Betreuung.",
+          },
+        },
+      },
       services: {
         label: "WAS WIR ANBIETEN",
         title: "Digitale Lösungen, die Arbeit abnehmen.",
@@ -556,6 +736,178 @@ const resources = {
         },
       },
 
+      pricing: {
+        label: "ІНДИВІДУАЛЬНІ ЦИФРОВІ РІШЕННЯ",
+        title: "Створи власний пакет послуг.",
+        description:
+          "Обери послуги, які потрібні твоєму бізнесу. Ти отримаєш прозорий огляд вартості.",
+        directions: {
+          web: "Вебсайти та веброзробка",
+          marketing: "Цифровий маркетинг",
+          automation: "Автоматизація та AI",
+        },
+        summary: "Твій вибір",
+        oneTime: "Одноразові витрати",
+        monthly: "Щомісячні витрати",
+        individual: "Індивідуальна пропозиція",
+        individualNote:
+          "Вартість визначається після обговорення твого проєкту.",
+        continue: "Обговорити проєкт",
+        selected: "Обрано",
+        select: "Обрати",
+        packagesTitle: "Пакети",
+        servicesTitle: "Окремі послуги",
+        options: {
+          simpleflowStart: {
+            name: "SimpleFlow Start",
+            description: "Професійний односторінковий сайт для старту бізнесу.",
+          },
+          managedSupport: {
+            name: "Технічна підтримка",
+            description: "Технічний супровід та підтримка твого сайту.",
+          },
+          additionalPage: {
+            name: "Додаткова сторінка",
+            description: "Розширення сайту ще однією інформаційною сторінкою.",
+          },
+          multilingual: {
+            name: "Багатомовний сайт",
+            description: "Твій сайт кількома мовами.",
+          },
+          contactForm: {
+            name: "Розширена контактна форма",
+            description:
+              "Індивідуальні форми з додатковими полями та функціями.",
+          },
+          seoBasic: {
+            name: "Базове SEO",
+            description: "Базова пошукова оптимізація твого сайту.",
+          },
+          database: {
+            name: "Інтеграція бази даних",
+            description: "Зберігання та управління даними твого бізнесу.",
+          },
+          authentication: {
+            name: "Авторизація користувачів",
+            description: "Безпечний вхід та облікові записи користувачів.",
+          },
+          booking: {
+            name: "Онлайн-бронювання",
+            description: "Онлайн-запис клієнтів на послуги.",
+          },
+          api: {
+            name: "Інтеграція API",
+            description: "Підключення сайту до зовнішніх сервісів.",
+          },
+          customerDashboard: {
+            name: "Кабінет клієнта",
+            description: "Захищений особистий простір для клієнтів.",
+          },
+          crm: {
+            name: "CRM-система",
+            description: "Централізоване управління клієнтами та зверненнями.",
+          },
+          adminDashboard: {
+            name: "Панель адміністратора",
+            description: "Централізоване управління цифровим продуктом.",
+          },
+          customApp: {
+            name: "Індивідуальний вебзастосунок",
+            description:
+              "Вебзастосунок, створений відповідно до потреб бізнесу.",
+          },
+          contentCreation: {
+            name: "Створення контенту",
+            description:
+              "Професійні тексти та візуальні матеріали для твого бізнесу.",
+          },
+          contentPlan: {
+            name: "Контент-план",
+            description: "Структурований план публікацій для соціальних мереж.",
+          },
+          socialMedia: {
+            name: "Ведення соціальних мереж",
+            description:
+              "Планування, публікація та супровід контенту в соціальних мережах.",
+          },
+          googleBusiness: {
+            name: "Google Business Profile",
+            description: "Створення та оптимізація профілю компанії в Google.",
+          },
+          localSeo: {
+            name: "Локальне SEO",
+            description: "Покращення видимості бізнесу в локальному пошуку.",
+          },
+          marketingAnalytics: {
+            name: "Маркетингова аналітика",
+            description:
+              "Аналіз маркетингової діяльності та важливих показників.",
+          },
+          videoProduction: {
+            name: "Створення відеоконтенту",
+            description:
+              "Створення та монтаж професійних відео для соціальних мереж.",
+          },
+          aiAssistant: {
+            name: "AI-асистент",
+            description:
+              "Розумний помічник для обробки типових запитів клієнтів і завдань.",
+          },
+          aiContent: {
+            name: "AI-генерація контенту",
+            description:
+              "Автоматичне створення текстів і матеріалів за допомогою AI.",
+          },
+          workflow: {
+            name: "Автоматизація робочих процесів",
+            description: "Автоматизація повторюваних бізнес-процесів.",
+          },
+          leadAutomation: {
+            name: "Автоматизація заявок",
+            description:
+              "Автоматичне отримання та опрацювання звернень клієнтів.",
+          },
+          systemIntegrations: {
+            name: "Інтеграція систем",
+            description:
+              "З'єднання різних програм і цифрових систем між собою.",
+          },
+          managedAutomation: {
+            name: "Супровід автоматизації",
+            description:
+              "Постійна підтримка, контроль та оптимізація автоматизованих процесів.",
+          },
+        },
+        packages: {
+          marketingBasic: {
+            name: "Marketing Basic",
+            description:
+              "Початок регулярної присутності бізнесу в соціальних мережах.",
+          },
+          marketingStandard: {
+            name: "Marketing Standard",
+            description:
+              "Більше видимості завдяки додатковим маркетинговим заходам.",
+          },
+          marketingPro: {
+            name: "Marketing Pro",
+            description:
+              "Комплексний маркетинговий супровід для стабільного розвитку.",
+          },
+          automationBasic: {
+            name: "Automation Basic",
+            description: "Проста автоматизація одного бізнес-процесу.",
+          },
+          automationStandard: {
+            name: "Automation Standard",
+            description: "Кілька пов'язаних автоматизацій та інтеграцій.",
+          },
+          automationPro: {
+            name: "Automation Pro",
+            description: "Комплексне рішення з AI, інтеграціями та супроводом.",
+          },
+        },
+      },
       services: {
         label: "НАШІ ПОСЛУГИ",
         title: "Цифрові рішення, які звільняють час.",
