@@ -7,6 +7,7 @@ const resources = {
       nav: {
         services: "Leistungen",
         marketing: "Marketing",
+        pricing: "Preisrechner",
         portfolio: "Referenzen",
         process: "So funktioniert es",
         about: "Über uns",
@@ -365,6 +366,10 @@ const resources = {
               "Eine umfassende Lösung mit KI, Integrationen und Betreuung.",
           },
         },
+        perMonth: "Monat",
+        oneTimeLabel: "einmalig",
+        selectedServices: "Ausgewählte Leistungen",
+        contactIntro: "Meine gewünschte Konfiguration:",
       },
       services: {
         label: "WAS WIR ANBIETEN",
@@ -557,6 +562,7 @@ const resources = {
       nav: {
         services: "Послуги",
         marketing: "Маркетинг",
+        pricing: "Калькулятор цін",
         portfolio: "Портфоліо",
         process: "Як ми працюємо",
         about: "Про нас",
@@ -907,6 +913,10 @@ const resources = {
             description: "Комплексне рішення з AI, інтеграціями та супроводом.",
           },
         },
+        perMonth: "місяць",
+        oneTimeLabel: "одноразово",
+        selectedServices: "Вибрані послуги",
+        contactIntro: "Моя бажана конфігурація:",
       },
       services: {
         label: "НАШІ ПОСЛУГИ",

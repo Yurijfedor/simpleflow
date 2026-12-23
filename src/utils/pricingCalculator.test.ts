@@ -70,4 +70,27 @@ describe("calculatePricing", () => {
             ),
         ).toHaveLength(1);
     });
+
+    it("keeps separately selected services that are not included in a package", () => {
+        const result = calculatePricing({
+            optionIds: ["video-content-production"],
+            packageIds: ["marketing-basic"],
+        });
+
+        expect(result.selectedOptionIds).toContain("video-content-production");
+        expect(result.individualOfferItems).toContain("marketing-basic");
+        expect(result.individualOfferItems).toContain(
+            "video-content-production",
+        );
+    });
+
+    it("does not duplicate services included in Automation Pro", () => {
+        const result = calculatePricing({
+            optionIds: ["ai-assistant", "workflow-automation"],
+            packageIds: ["automation-pro"],
+        });
+
+        expect(result.selectedOptionIds).toEqual([]);
+        expect(result.individualOfferItems).toEqual(["automation-pro"]);
+    });
 });

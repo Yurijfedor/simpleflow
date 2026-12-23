@@ -108,6 +108,10 @@ main {
   color: var(--text);
 }
 
+.main-nav a.active {
+  color: var(--accent);
+}
+
 .header-actions {
   gap: 18px;
 }

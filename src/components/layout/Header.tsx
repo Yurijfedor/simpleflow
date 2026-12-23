@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useLocation } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
@@ -41,6 +41,13 @@ function Header() {
           <a href="/marketing" onClick={closeMenu}>
             {t("nav.marketing")}
           </a>
+          <NavLink
+            to="/pricing"
+            onClick={closeMenu}
+            className={({ isActive }) => (isActive ? "active" : "")}
+          >
+            {t("nav.pricing")}
+          </NavLink>
           <a href="/#portfolio" onClick={closeMenu}>
             {t("nav.portfolio")}
           </a>
