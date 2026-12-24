@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
 import "./LeadsTable.css";
 
@@ -240,6 +241,9 @@ export default function LeadsTable() {
 
   return (
     <div>
+      <Link to="/" className="crm-home-link">
+        ← Zurück zur Startseite
+      </Link>
       <section className="crm-stats">
         <div className="crm-stat-card">
           <span className="crm-stat-label">Total leads</span>
