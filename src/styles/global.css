@@ -1039,6 +1039,30 @@ main {
   gap: 22px;
 }
 
+.contact-configuration {
+  padding: 14px 16px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.contact-configuration strong {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--teal);
+}
+
+.contact-configuration pre {
+  margin: 0;
+  color: var(--muted);
+  font: inherit;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .form-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

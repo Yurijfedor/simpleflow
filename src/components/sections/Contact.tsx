@@ -16,7 +16,7 @@ function Contact({ defaultService = "", defaultMessage = "" }: ContactProps) {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [selectedService, setSelectedService] = useState(defaultService);
-  const [message, setMessage] = useState(defaultMessage);
+  const [message, setMessage] = useState("");
   const [error, setError] = useState<"rateLimit" | "general" | null>(null);
 
   useEffect(() => {
@@ -51,7 +51,12 @@ function Contact({ defaultService = "", defaultMessage = "" }: ContactProps) {
         name: String(formData.get("name") ?? "").trim(),
         email: String(formData.get("email") ?? "").trim(),
         service: String(formData.get("service") ?? ""),
-        message: String(formData.get("message") ?? "").trim(),
+        message: [
+          defaultMessage.trim(),
+          String(formData.get("message") ?? "").trim(),
+        ]
+          .filter(Boolean)
+          .join("\n\n"),
         website_url: String(formData.get("website_url") ?? ""),
       };
 
@@ -95,7 +100,7 @@ function Contact({ defaultService = "", defaultMessage = "" }: ContactProps) {
     setSubmitted(false);
     setError(null);
     setSelectedService(defaultService);
-    setMessage(defaultMessage);
+    setMessage("");
   };
 
   return (
@@ -243,7 +248,12 @@ function Contact({ defaultService = "", defaultMessage = "" }: ContactProps) {
                 </option>
               </select>
             </div>
-
+            {defaultMessage.trim() && (
+              <div className="contact-configuration">
+                <strong>Meine gewünschte Konfiguration:</strong>
+                <pre>{defaultMessage}</pre>
+              </div>
+            )}
             <div className="form-field">
               <label htmlFor="contact-message">
                 {t("contact.form.message")}

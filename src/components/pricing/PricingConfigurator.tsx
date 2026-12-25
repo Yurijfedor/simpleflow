@@ -92,19 +92,6 @@ function PricingConfigurator() {
       }),
     `${t("pricing.oneTime")}: ${calculation.oneTimeTotal.toFixed(2)} €`,
     `${t("pricing.monthly")}: ${calculation.monthlyTotal.toFixed(2)} €`,
-    ...(calculation.individualOfferItems.length > 0
-      ? [
-          "",
-          `${t("pricing.individual")}:`,
-          ...calculation.individualOfferItems.map((id) => {
-            const item =
-              pricingOptions.find((option) => option.id === id) ??
-              pricingPackages.find((pkg) => pkg.id === id);
-
-            return `- ${item ? t(item.nameKey) : id}`;
-          }),
-        ]
-      : []),
   ].join("\n");
 
   return (
