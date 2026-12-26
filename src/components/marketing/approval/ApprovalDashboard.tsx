@@ -1,0 +1,249 @@
+import { useEffect, useState } from "react";
+import type { ApprovalPost, ApprovalStatus } from "./approval.types";
+import {
+  getMarketingContent,
+  getMarketingApprovals,
+  recordMarketingApproval,
+} from "../../../services/marketingApproval";
+import "./ApprovalDashboard.css";
+
+const statusLabels: Record<ApprovalStatus, string> = {
+  pending: "Ausstehend",
+  approved: "Freigegeben",
+  changes_requested: "Änderungen gewünscht",
+};
+
+export default function ApprovalDashboard() {
+  const [posts, setPosts] = useState<ApprovalPost[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [feedback, setFeedback] = useState<Record<string, string>>({});
+  const [savingIds, setSavingIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadPosts() {
+      try {
+        setLoading(true);
+        setLoadError("");
+
+        const data = await getMarketingContent();
+        const approvals = await getMarketingApprovals(
+          data.map((item) => item.id),
+        );
+
+        const latestApprovals = new Map();
+
+        for (const approval of approvals) {
+          if (!latestApprovals.has(approval.content_id)) {
+            latestApprovals.set(approval.content_id, approval);
+          }
+        }
+
+        if (!active) return;
+
+        const mappedPosts: ApprovalPost[] = data.map((item) => ({
+          id: item.id,
+          date: (item.scheduled_at ?? item.created_at).slice(0, 10),
+          title: item.title,
+          text: item.content_text,
+          image: item.image_url ?? "",
+          platforms: item.platforms.filter(
+            (platform): platform is "facebook" | "instagram" =>
+              platform === "facebook" || platform === "instagram",
+          ),
+          status:
+            item.status === "approved"
+              ? "approved"
+              : item.status === "changes_requested"
+                ? "changes_requested"
+                : "pending",
+          feedback: latestApprovals.get(item.id)?.comment ?? undefined,
+        }));
+
+        setPosts(mappedPosts);
+      } catch (error) {
+        if (active) {
+          setLoadError(
+            error instanceof Error
+              ? error.message
+              : "Fehler beim Laden der Beiträge.",
+          );
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    void loadPosts();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const updateStatus = async (id: string, status: ApprovalStatus) => {
+    if (status !== "approved" && status !== "changes_requested") return;
+
+    if (savingIds.includes(id)) return;
+
+    setSavingIds((current) => [...current, id]);
+
+    const comment =
+      status === "changes_requested"
+        ? feedback[id]?.trim() || "Bitte überarbeiten."
+        : undefined;
+
+    try {
+      await recordMarketingApproval(id, status, comment);
+
+      setPosts((currentPosts) =>
+        currentPosts.map((post) =>
+          post.id === id
+            ? {
+                ...post,
+                status,
+                feedback: comment,
+              }
+            : post,
+        ),
+      );
+    } catch (error) {
+      setLoadError(
+        error instanceof Error
+          ? error.message
+          : "Fehler beim Speichern der Freigabe.",
+      );
+    } finally {
+      setSavingIds((current) => current.filter((savingId) => savingId !== id));
+    }
+  };
+
+  const pendingCount = posts.filter((post) => post.status === "pending").length;
+  const approvedCount = posts.filter(
+    (post) => post.status === "approved",
+  ).length;
+  const changesCount = posts.filter(
+    (post) => post.status === "changes_requested",
+  ).length;
+
+  return (
+    <section className="approval-dashboard">
+      {loading && (
+        <p className="approval-message">Beiträge werden geladen...</p>
+      )}
+
+      {loadError && <p className="approval-error">{loadError}</p>}
+      <header className="approval-header">
+        <span className="approval-demo-label">
+          DEMO · GrünWerk Gartenpflege
+        </span>
+        <h1>Content-Freigabe</h1>
+        <p>
+          Prüfen Sie Ihre vorbereiteten Beiträge und geben Sie diese zur
+          Veröffentlichung frei.
+        </p>
+      </header>
+
+      <div className="approval-stats">
+        <article className="approval-stat-card">
+          <span>Ausstehend</span>
+          <strong>{pendingCount}</strong>
+        </article>
+
+        <article className="approval-stat-card">
+          <span>Freigegeben</span>
+          <strong>{approvedCount}</strong>
+        </article>
+
+        <article className="approval-stat-card">
+          <span>Änderungen gewünscht</span>
+          <strong>{changesCount}</strong>
+        </article>
+      </div>
+
+      <div className="approval-posts">
+        {posts.map((post) => (
+          <article className="approval-post" key={post.id}>
+            <img
+              className="approval-post-image"
+              src={post.image}
+              alt={post.title}
+            />
+
+            <div className="approval-post-content">
+              <p className="approval-post-date">
+                {new Date(`${post.date}T12:00:00`).toLocaleDateString("de-DE", {
+                  day: "2-digit",
+                  month: "long",
+                  year: "numeric",
+                })}
+              </p>
+
+              <h2>{post.title}</h2>
+
+              <p className="approval-post-text">{post.text}</p>
+
+              <p className="approval-platforms">
+                Kanäle:{" "}
+                {post.platforms
+                  .map((platform) =>
+                    platform === "facebook" ? "Facebook" : "Instagram",
+                  )
+                  .join(", ")}
+              </p>
+
+              <span
+                className={`approval-status approval-status--${post.status}`}
+              >
+                {statusLabels[post.status]}
+              </span>
+
+              {post.feedback && (
+                <div className="approval-post-feedback">
+                  Kommentar: {post.feedback}
+                </div>
+              )}
+
+              <>
+                <textarea
+                  className="approval-feedback"
+                  value={feedback[post.id] ?? ""}
+                  onChange={(event) =>
+                    setFeedback((current) => ({
+                      ...current,
+                      [post.id]: event.target.value,
+                    }))
+                  }
+                  placeholder="Ihr Kommentar oder Änderungswunsch..."
+                  rows={3}
+                />
+
+                <div className="approval-actions">
+                  <button
+                    className="approval-button--approve"
+                    type="button"
+                    onClick={() => updateStatus(post.id, "approved")}
+                    disabled={savingIds.includes(post.id)}
+                  >
+                    Freigeben
+                  </button>
+
+                  <button
+                    className="approval-button--changes"
+                    type="button"
+                    onClick={() => updateStatus(post.id, "changes_requested")}
+                    disabled={savingIds.includes(post.id)}
+                  >
+                    Änderungen anfordern
+                  </button>
+                </div>
+              </>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}

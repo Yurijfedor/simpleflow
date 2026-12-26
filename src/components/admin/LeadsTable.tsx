@@ -241,9 +241,15 @@ export default function LeadsTable() {
 
   return (
     <div>
-      <Link to="/" className="crm-home-link">
-        ← Zurück zur Startseite
-      </Link>
+      <div className="crm-navigation">
+        <Link to="/" className="crm-navigation-link">
+          ← Zurück zur Startseite
+        </Link>
+
+        <Link to="/admin/marketing" className="crm-navigation-link">
+          Content-Freigabe →
+        </Link>
+      </div>
       <section className="crm-stats">
         <div className="crm-stat-card">
           <span className="crm-stat-label">Total leads</span>

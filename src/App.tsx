@@ -17,6 +17,7 @@ import SimpleFlowStart from "./components/sections/SimpleFlowStart";
 import ParticleBackground from "./components/layout/ParticleBackground";
 import MarketingPage from "./pages/MarketingPage";
 import PricingPage from "./pages/PricingPage";
+import MarketingApprovalPage from "./pages/admin/MarketingApprovalPage";
 
 function HomePage() {
   return (
@@ -66,6 +67,7 @@ function App() {
 
         <Route element={<AdminRoute />}>
           <Route path="/admin" element={<AdminDashboardPage />} />
+          <Route path="/admin/marketing" element={<MarketingApprovalPage />} />
         </Route>
 
         <Route path="*" element={<HomePage />} />
