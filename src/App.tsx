@@ -18,6 +18,9 @@ import ParticleBackground from "./components/layout/ParticleBackground";
 import MarketingPage from "./pages/MarketingPage";
 import PricingPage from "./pages/PricingPage";
 import MarketingApprovalPage from "./pages/admin/MarketingApprovalPage";
+import MarketingClientRoute from "./components/marketing/portal/MarketingClientRoute";
+import PortalLoginPage from "./pages/portal/PortalLoginPage";
+import MarketingPortalPage from "./pages/portal/MarketingPortalPage";
 
 function HomePage() {
   return (
@@ -68,6 +71,12 @@ function App() {
         <Route element={<AdminRoute />}>
           <Route path="/admin" element={<AdminDashboardPage />} />
           <Route path="/admin/marketing" element={<MarketingApprovalPage />} />
+        </Route>
+
+        <Route path="/portal/login" element={<PortalLoginPage />} />
+
+        <Route element={<MarketingClientRoute />}>
+          <Route path="/portal/marketing" element={<MarketingPortalPage />} />
         </Route>
 
         <Route path="*" element={<HomePage />} />

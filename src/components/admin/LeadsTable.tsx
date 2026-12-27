@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
+import SignOutButton from "../auth/SignOutButton";
 import "./LeadsTable.css";
 
 type Lead = {
@@ -249,6 +250,8 @@ export default function LeadsTable() {
         <Link to="/admin/marketing" className="crm-navigation-link">
           Content-Freigabe →
         </Link>
+
+        <SignOutButton redirectTo="/admin/login" />
       </div>
       <section className="crm-stats">
         <div className="crm-stat-card">
