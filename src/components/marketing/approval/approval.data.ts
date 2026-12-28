@@ -15,6 +15,7 @@ export const approvalPosts: ApprovalPost[] = [
         image: winterGarden,
         platforms: ["facebook", "instagram"],
         status: "pending",
+        approvalHistory: [],
     },
     {
         id: "gruenwerk-2027-01-13",
@@ -25,6 +26,7 @@ export const approvalPosts: ApprovalPost[] = [
         image: winterTips,
         platforms: ["facebook", "instagram"],
         status: "pending",
+        approvalHistory: [],
     },
     {
         id: "gruenwerk-2027-01-20",
@@ -35,6 +37,7 @@ export const approvalPosts: ApprovalPost[] = [
         image: springPlanning,
         platforms: ["facebook", "instagram"],
         status: "pending",
+        approvalHistory: [],
     },
     {
         id: "gruenwerk-2027-01-27",
@@ -45,5 +48,6 @@ export const approvalPosts: ApprovalPost[] = [
         image: moreTime,
         platforms: ["facebook", "instagram"],
         status: "pending",
+        approvalHistory: [],
     },
 ];

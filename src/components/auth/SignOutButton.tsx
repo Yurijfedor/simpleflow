@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../contexts/useAuth";
+import "./SignOutButton.css";
 
 type SignOutButtonProps = {
   redirectTo?: string;
@@ -30,7 +31,12 @@ export default function SignOutButton({
 
   return (
     <div>
-      <button type="button" onClick={handleSignOut} disabled={loading}>
+      <button
+        className="sign-out-button"
+        type="button"
+        onClick={handleSignOut}
+        disabled={loading}
+      >
         {loading ? "Abmelden..." : "Abmelden"}
       </button>
 

@@ -14,4 +14,10 @@ export interface ApprovalPost {
     platforms: SocialPlatform[];
     status: ApprovalStatus;
     feedback?: string;
+    approvalHistory: {
+        actor_type: "admin" | "client";
+        decision: "approved" | "changes_requested";
+        comment: string | null;
+        created_at: string;
+    }[];
 }

@@ -24,6 +24,8 @@ export interface MarketingPortalPost {
 
 export interface MarketingPortalApproval {
     content_id: string;
+    user_id: string;
+    actor_type: "admin" | "client";
     decision: "approved" | "changes_requested";
     comment: string | null;
     created_at: string;
@@ -74,7 +76,9 @@ export async function getMarketingPortalData(
 
     const { data: approvalData, error: approvalError } = await supabase
         .from("marketing_approvals")
-        .select("content_id, decision, comment, created_at")
+        .select(
+            "content_id, user_id, actor_type, decision, comment, created_at",
+        )
         .in("content_id", contentIds)
         .order("created_at", {
             ascending: false,

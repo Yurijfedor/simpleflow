@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
@@ -63,6 +63,11 @@ function Header() {
         </nav>
 
         <div className="header-actions">
+          <Link to="/portal" className="header-portal-link" onClick={closeMenu}>
+            {i18n.resolvedLanguage === "uk"
+              ? "Кабінет клієнта"
+              : "Kundenportal"}
+          </Link>
           <div className="language-switch">
             <button
               className={i18n.resolvedLanguage === "de" ? "active" : ""}

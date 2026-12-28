@@ -33,7 +33,10 @@ export default function ApprovalDashboard() {
           data.map((item) => item.id),
         );
 
-        const latestApprovals = new Map();
+        const latestApprovals = new Map<
+          string,
+          Awaited<ReturnType<typeof getMarketingApprovals>>[number]
+        >();
 
         for (const approval of approvals) {
           if (!latestApprovals.has(approval.content_id)) {
@@ -60,6 +63,9 @@ export default function ApprovalDashboard() {
                 ? "changes_requested"
                 : "pending",
           feedback: latestApprovals.get(item.id)?.comment ?? undefined,
+          approvalHistory: approvals.filter(
+            (approval) => approval.content_id === item.id,
+          ),
         }));
 
         setPosts(mappedPosts);
@@ -98,6 +104,8 @@ export default function ApprovalDashboard() {
     try {
       await recordMarketingApproval(id, status, comment);
 
+      const updatedApprovals = await getMarketingApprovals([id]);
+
       setPosts((currentPosts) =>
         currentPosts.map((post) =>
           post.id === id
@@ -105,6 +113,7 @@ export default function ApprovalDashboard() {
                 ...post,
                 status,
                 feedback: comment,
+                approvalHistory: updatedApprovals,
               }
             : post,
         ),
@@ -205,6 +214,44 @@ export default function ApprovalDashboard() {
                   Kommentar: {post.feedback}
                 </div>
               )}
+              <details className="approval-history">
+                <summary>
+                  Freigabeverlauf ({post.approvalHistory.length})
+                </summary>
+
+                {post.approvalHistory.length === 0 ? (
+                  <p>Noch keine Entscheidungen.</p>
+                ) : (
+                  <ol>
+                    {post.approvalHistory.map((approval, index) => (
+                      <li key={`${post.id}-${approval.created_at}-${index}`}>
+                        <div className="approval-history-heading">
+                          <strong>
+                            {approval.decision === "approved"
+                              ? "Freigegeben"
+                              : "Änderungen gewünscht"}
+                          </strong>
+
+                          <span>
+                            {approval.actor_type === "client"
+                              ? "Kunde"
+                              : "Administrator"}
+                          </span>
+                        </div>
+
+                        <time>
+                          {new Intl.DateTimeFormat("de-DE", {
+                            dateStyle: "medium",
+                            timeStyle: "short",
+                          }).format(new Date(approval.created_at))}
+                        </time>
+
+                        {approval.comment && <p>{approval.comment}</p>}
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </details>
 
               <>
                 <textarea

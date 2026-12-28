@@ -4,6 +4,10 @@ import {
   getMarketingPortalData,
   type MarketingPortalData,
 } from "../../services/marketingPortal";
+import {
+  submitClientApproval,
+  type ClientApprovalDecision,
+} from "../../services/marketingClientApproval";
 import { useMarketingClient } from "../../contexts/useMarketingClient";
 import SignOutButton from "../../components/auth/SignOutButton";
 import "./MarketingPortal.css";
@@ -20,6 +24,11 @@ type PortalState = {
   marketingData: MarketingPortalData;
   loading: boolean;
   error: string | null;
+};
+
+type PostFeedback = {
+  type: "success" | "error";
+  message: string;
 };
 
 const emptyMarketingData: MarketingPortalData = {
@@ -66,6 +75,10 @@ export default function MarketingPortalPage() {
   } = useMarketingClient();
 
   const [state, setState] = useState<PortalState>(initialState);
+  const [refreshKey, setRefreshKey] = useState(0);
+  const [comments, setComments] = useState<Record<string, string>>({});
+  const [submittingPostId, setSubmittingPostId] = useState<string | null>(null);
+  const [feedback, setFeedback] = useState<Record<string, PostFeedback>>({});
 
   useEffect(() => {
     let active = true;
@@ -92,7 +105,7 @@ export default function MarketingPortalPage() {
 
       setState((previous) => ({
         ...previous,
-        loading: true,
+        loading: previous.projects.length === 0,
         error: null,
       }));
 
@@ -125,14 +138,14 @@ export default function MarketingPortalPage() {
       } catch (error) {
         if (!active) return;
 
-        setState({
-          ...initialState,
+        setState((previous) => ({
+          ...previous,
           loading: false,
           error:
             error instanceof Error
               ? error.message
               : "An unexpected error occurred.",
-        });
+        }));
       }
     }
 
@@ -141,15 +154,72 @@ export default function MarketingPortalPage() {
     return () => {
       active = false;
     };
-  }, [memberships, membershipLoading, membershipError]);
+  }, [memberships, membershipLoading, membershipError, refreshKey]);
+
+  async function handleApproval(
+    contentId: string,
+    decision: ClientApprovalDecision,
+  ) {
+    if (submittingPostId) return;
+
+    setSubmittingPostId(contentId);
+    setFeedback((previous) => {
+      const next = { ...previous };
+      delete next[contentId];
+      return next;
+    });
+
+    try {
+      await submitClientApproval({
+        contentId,
+        decision,
+        comment: comments[contentId] ?? "",
+      });
+
+      setFeedback((previous) => ({
+        ...previous,
+        [contentId]: {
+          type: "success",
+          message:
+            decision === "approved"
+              ? "Vielen Dank! Der Beitrag wurde freigegeben."
+              : "Dein Änderungswunsch wurde übermittelt.",
+        },
+      }));
+
+      setComments((previous) => ({
+        ...previous,
+        [contentId]: "",
+      }));
+
+      setRefreshKey((previous) => previous + 1);
+    } catch (error) {
+      setFeedback((previous) => ({
+        ...previous,
+        [contentId]: {
+          type: "error",
+          message:
+            error instanceof Error
+              ? error.message
+              : "Die Entscheidung konnte nicht gespeichert werden.",
+        },
+      }));
+    } finally {
+      setSubmittingPostId(null);
+    }
+  }
 
   if (membershipLoading || state.loading) {
-    return <main>Loading marketing portal...</main>;
+    return (
+      <main className="marketing-portal__message">
+        Loading marketing portal...
+      </main>
+    );
   }
 
   if (state.error) {
     return (
-      <main>
+      <main className="marketing-portal marketing-portal__message">
         <h1>Meine Marketing-Projekte</h1>
         <p>Unable to load marketing data: {state.error}</p>
         <SignOutButton redirectTo="/portal/login" />
@@ -159,7 +229,7 @@ export default function MarketingPortalPage() {
 
   if (state.projects.length === 0) {
     return (
-      <main>
+      <main className="marketing-portal marketing-portal__message">
         <h1>Meine Marketing-Projekte</h1>
         <p>No marketing projects assigned.</p>
         <SignOutButton redirectTo="/portal/login" />
@@ -200,6 +270,15 @@ export default function MarketingPortalPage() {
                   const approvals =
                     state.marketingData.approvalsByContentId[post.id] ?? [];
 
+                  const canDecide = [
+                    "pending_approval",
+                    "changes_requested",
+                  ].includes(post.status);
+
+                  const isSubmitting = submittingPostId === post.id;
+
+                  const postFeedback = feedback[post.id];
+
                   return (
                     <article className="marketing-portal__post" key={post.id}>
                       {post.image_url && (
@@ -234,6 +313,73 @@ export default function MarketingPortalPage() {
                           {post.platforms.join(", ") || "—"}
                         </p>
 
+                        {canDecide && (
+                          <div className="marketing-portal__approval">
+                            <h4>Deine Entscheidung</h4>
+
+                            <label
+                              className="marketing-portal__comment-label"
+                              htmlFor={`comment-${post.id}`}
+                            >
+                              Kommentar (optional)
+                            </label>
+
+                            <textarea
+                              id={`comment-${post.id}`}
+                              className="marketing-portal__comment"
+                              value={comments[post.id] ?? ""}
+                              onChange={(event) =>
+                                setComments((previous) => ({
+                                  ...previous,
+                                  [post.id]: event.target.value,
+                                }))
+                              }
+                              maxLength={5000}
+                              rows={4}
+                              placeholder="Dein Feedback zum Beitrag..."
+                              disabled={isSubmitting}
+                            />
+
+                            <div className="marketing-portal__actions">
+                              <button
+                                type="button"
+                                className="marketing-portal__button marketing-portal__button--approve"
+                                onClick={() =>
+                                  void handleApproval(post.id, "approved")
+                                }
+                                disabled={isSubmitting}
+                              >
+                                {isSubmitting
+                                  ? "Wird gespeichert..."
+                                  : "Freigeben"}
+                              </button>
+
+                              <button
+                                type="button"
+                                className="marketing-portal__button marketing-portal__button--changes"
+                                onClick={() =>
+                                  void handleApproval(
+                                    post.id,
+                                    "changes_requested",
+                                  )
+                                }
+                                disabled={isSubmitting}
+                              >
+                                Änderungen wünschen
+                              </button>
+                            </div>
+                          </div>
+                        )}
+
+                        {postFeedback && (
+                          <p
+                            className={`marketing-portal__feedback marketing-portal__feedback--${postFeedback.type}`}
+                            role="status"
+                          >
+                            {postFeedback.message}
+                          </p>
+                        )}
+
                         <details className="marketing-portal__history">
                           <summary>
                             Freigabeverlauf ({approvals.length})
@@ -247,10 +393,18 @@ export default function MarketingPortalPage() {
                                 <li
                                   key={`${approval.content_id}-${approval.created_at}-${index}`}
                                 >
-                                  <strong>
-                                    {decisionLabels[approval.decision] ??
-                                      approval.decision}
-                                  </strong>
+                                  <div className="marketing-portal__history-heading">
+                                    <strong>
+                                      {decisionLabels[approval.decision] ??
+                                        approval.decision}
+                                    </strong>
+
+                                    <span>
+                                      {approval.actor_type === "client"
+                                        ? "Kunde"
+                                        : "Administrator"}
+                                    </span>
+                                  </div>
 
                                   <time>{formatDate(approval.created_at)}</time>
 

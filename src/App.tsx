@@ -21,6 +21,7 @@ import MarketingApprovalPage from "./pages/admin/MarketingApprovalPage";
 import MarketingClientRoute from "./components/marketing/portal/MarketingClientRoute";
 import PortalLoginPage from "./pages/portal/PortalLoginPage";
 import MarketingPortalPage from "./pages/portal/MarketingPortalPage";
+import PortalEntryRoute from "./components/marketing/portal/PortalEntryRoute";
 
 function HomePage() {
   return (
@@ -72,7 +73,7 @@ function App() {
           <Route path="/admin" element={<AdminDashboardPage />} />
           <Route path="/admin/marketing" element={<MarketingApprovalPage />} />
         </Route>
-
+        <Route path="/portal" element={<PortalEntryRoute />} />
         <Route path="/portal/login" element={<PortalLoginPage />} />
 
         <Route element={<MarketingClientRoute />}>

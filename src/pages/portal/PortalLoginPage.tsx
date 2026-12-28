@@ -20,7 +20,7 @@ export default function PortalLoginPage() {
 
     try {
       await signIn(email, password);
-      navigate("/portal/marketing");
+      navigate("/portal");
     } catch {
       setError("Ungültige E-Mail-Adresse oder ungültiges Passwort.");
     } finally {

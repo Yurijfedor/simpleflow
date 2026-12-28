@@ -116,6 +116,29 @@ main {
   gap: 18px;
 }
 
+.header-portal-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.header-portal-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
 .language-switch {
   display: flex;
   gap: 5px;
@@ -685,6 +708,12 @@ main {
 
   .header-actions {
     justify-content: space-between;
+  }
+
+  .header-portal-link {
+    flex: 1;
+    justify-content: center;
+    padding: 11px 12px;
   }
 
   .hero-section {
