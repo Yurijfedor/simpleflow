@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
 import {
   getMarketingPortalData,
@@ -239,9 +240,24 @@ export default function MarketingPortalPage() {
 
   return (
     <main className="marketing-portal">
+      <nav className="marketing-portal__navigation">
+        <Link to="/" className="marketing-portal__brand">
+          Simple<span>Flow</span>.
+        </Link>
+
+        <div className="marketing-portal__navigation-right">
+          <span className="marketing-portal__label">Kundenportal</span>
+
+          <Link to="/" className="marketing-portal__home-link">
+            Zur Startseite
+          </Link>
+
+          <SignOutButton redirectTo="/portal/login" />
+        </div>
+      </nav>
+
       <header className="marketing-portal__header">
         <h1>Meine Marketing-Projekte</h1>
-        <SignOutButton redirectTo="/portal/login" />
       </header>
 
       {state.projects.map((project) => {
