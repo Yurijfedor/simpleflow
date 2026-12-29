@@ -22,13 +22,31 @@ export interface MarketingContent {
 
 import { supabase } from "../lib/supabase";
 
-const GRUENWERK_CLIENT_ID = "363b7868-52df-4ed8-947b-f791c9b8846f";
+export interface MarketingClient {
+    id: string;
+    name: string;
+}
 
-export async function getMarketingContent(): Promise<MarketingContent[]> {
+export async function getMarketingClients(): Promise<MarketingClient[]> {
+    const { data, error } = await supabase
+        .from("marketing_clients")
+        .select("id, name")
+        .order("name", { ascending: true });
+
+    if (error) {
+        throw new Error(`Failed to load marketing clients: ${error.message}`);
+    }
+
+    return (data ?? []) as MarketingClient[];
+}
+
+export async function getMarketingContent(
+    clientId: string,
+): Promise<MarketingContent[]> {
     const { data, error } = await supabase
         .from("marketing_content")
         .select("*")
-        .eq("client_id", GRUENWERK_CLIENT_ID)
+        .eq("client_id", clientId)
         .order("scheduled_at", { ascending: true });
 
     if (error) {

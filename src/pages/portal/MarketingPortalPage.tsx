@@ -291,6 +291,8 @@ export default function MarketingPortalPage() {
                     "changes_requested",
                   ].includes(post.status);
 
+                  const canRequestAfterApproval = post.status === "approved";
+
                   const isSubmitting = submittingPostId === post.id;
 
                   const postFeedback = feedback[post.id];
@@ -329,9 +331,13 @@ export default function MarketingPortalPage() {
                           {post.platforms.join(", ") || "—"}
                         </p>
 
-                        {canDecide && (
+                        {(canDecide || canRequestAfterApproval) && (
                           <div className="marketing-portal__approval">
-                            <h4>Deine Entscheidung</h4>
+                            <h4>
+                              {canRequestAfterApproval
+                                ? "Änderung nach Freigabe"
+                                : "Deine Entscheidung"}
+                            </h4>
 
                             <label
                               className="marketing-portal__comment-label"
@@ -357,32 +363,52 @@ export default function MarketingPortalPage() {
                             />
 
                             <div className="marketing-portal__actions">
-                              <button
-                                type="button"
-                                className="marketing-portal__button marketing-portal__button--approve"
-                                onClick={() =>
-                                  void handleApproval(post.id, "approved")
-                                }
-                                disabled={isSubmitting}
-                              >
-                                {isSubmitting
-                                  ? "Wird gespeichert..."
-                                  : "Freigeben"}
-                              </button>
+                              {canRequestAfterApproval ? (
+                                <button
+                                  type="button"
+                                  className="marketing-portal__button marketing-portal__button--changes"
+                                  onClick={() =>
+                                    void handleApproval(
+                                      post.id,
+                                      "changes_requested",
+                                    )
+                                  }
+                                  disabled={isSubmitting}
+                                >
+                                  {isSubmitting
+                                    ? "Wird gespeichert..."
+                                    : "Änderung nach Freigabe anfragen"}
+                                </button>
+                              ) : (
+                                <>
+                                  <button
+                                    type="button"
+                                    className="marketing-portal__button marketing-portal__button--approve"
+                                    onClick={() =>
+                                      void handleApproval(post.id, "approved")
+                                    }
+                                    disabled={isSubmitting}
+                                  >
+                                    {isSubmitting
+                                      ? "Wird gespeichert..."
+                                      : "Freigeben"}
+                                  </button>
 
-                              <button
-                                type="button"
-                                className="marketing-portal__button marketing-portal__button--changes"
-                                onClick={() =>
-                                  void handleApproval(
-                                    post.id,
-                                    "changes_requested",
-                                  )
-                                }
-                                disabled={isSubmitting}
-                              >
-                                Änderungen wünschen
-                              </button>
+                                  <button
+                                    type="button"
+                                    className="marketing-portal__button marketing-portal__button--changes"
+                                    onClick={() =>
+                                      void handleApproval(
+                                        post.id,
+                                        "changes_requested",
+                                      )
+                                    }
+                                    disabled={isSubmitting}
+                                  >
+                                    Änderungen wünschen
+                                  </button>
+                                </>
+                              )}
                             </div>
                           </div>
                         )}
