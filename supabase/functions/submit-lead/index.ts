@@ -1,6 +1,10 @@
 import "@supabase/functions-js/edge-runtime.d.ts";
 import { withSupabase } from "@supabase/server";
 
+import { sendResendEmail } from "../_shared/notifications/email.ts";
+import { escapeHtml } from "../_shared/notifications/html.ts";
+import { sendTelegramMessage } from "../_shared/notifications/telegram.ts";
+
 const RATE_LIMIT = 5;
 const RATE_WINDOW_SECONDS = 600;
 
@@ -36,6 +40,16 @@ const ALLOWED_SERVICES = [
   "other",
 ] as const;
 
+const SERVICE_LABELS: Record<(typeof ALLOWED_SERVICES)[number], string> = {
+  website: "Website",
+  "simpleflow-start": "SimpleFlow Start",
+  marketing: "Marketing",
+  automation: "Business Automation",
+  ai: "AI Solutions",
+  booking: "Online Booking",
+  other: "Other",
+};
+
 const MAX_BODY_SIZE = 10_000;
 
 function jsonResponse(
@@ -55,6 +69,7 @@ export default {
           405,
         );
       }
+
       // Rate limiting: maximum 5 requests per 10 minutes per IP.
       const ip = req.headers.get("cf-connecting-ip");
       const rateLimitSecret = Deno.env.get("LEAD_RATE_LIMIT_SECRET");
@@ -239,74 +254,28 @@ export default {
         );
       }
 
+      const serviceLabel = SERVICE_LABELS[
+        service as (typeof ALLOWED_SERVICES)[number]
+      ];
+
       // Send Telegram notification after the lead is saved.
       try {
-        const botToken = Deno.env.get("TELEGRAM_BOT_TOKEN");
-        const chatId = Deno.env.get("TELEGRAM_CHAT_ID");
-
-        if (!botToken || !chatId) {
-          throw new Error("Telegram configuration is missing");
-        }
-
-        const escapeHtml = (value: string) =>
-          value.replace(/[&<>"']/g, (char) => {
-            const entities: Record<string, string> = {
-              "&": "&amp;",
-              "<": "&lt;",
-              ">": "&gt;",
-              '"': "&quot;",
-              "'": "&#39;",
-            };
-
-            return entities[char];
-          });
-
-        const serviceLabels: Record<string, string> = {
-          website: "Website",
-          automation: "Business Automation",
-          ai: "AI Solutions",
-          booking: "Online Booking",
-          other: "Other",
-        };
-
         const telegramMessage = [
           "<b>New SimpleFlow Lead!</b>",
           "",
           `<b>Name:</b> ${escapeHtml(name)}`,
           `<b>Email:</b> ${escapeHtml(email)}`,
-          `<b>Service:</b> ${serviceLabels[service]}`,
+          `<b>Service:</b> ${serviceLabel}`,
           "",
           "<b>Message:</b>",
           escapeHtml(message),
         ].join("\n");
 
-        const telegramResponse = await fetch(
-          `https://api.telegram.org/bot${botToken}/sendMessage`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              chat_id: chatId,
-              text: telegramMessage,
-              parse_mode: "HTML",
-              disable_web_page_preview: true,
-            }),
-            signal: AbortSignal.timeout(10000),
-          },
-        );
+        await sendTelegramMessage({
+          text: telegramMessage,
+        });
 
-        const telegramResult = await telegramResponse.json();
-
-        if (!telegramResponse.ok || !telegramResult.ok) {
-          console.error(
-            "Telegram delivery failed:",
-            telegramResult.error_code ?? telegramResponse.status,
-          );
-        } else {
-          console.log("Telegram notification sent successfully");
-        }
+        console.log("Telegram notification sent successfully");
       } catch (err) {
         console.error(
           "Telegram notification failed:",
@@ -316,79 +285,38 @@ export default {
 
       // Send email notification after the lead is saved.
       try {
-        const resendApiKey = Deno.env.get("RESEND_API_KEY");
         const notificationEmail = Deno.env.get("LEAD_NOTIFICATION_EMAIL");
 
-        if (!resendApiKey || !notificationEmail) {
+        if (!notificationEmail) {
           throw new Error("Email notification configuration is missing");
         }
-
-        const escapeHtml = (value: string) =>
-          value.replace(/[&<>"']/g, (char) => {
-            const entities: Record<string, string> = {
-              "&": "&amp;",
-              "<": "&lt;",
-              ">": "&gt;",
-              '"': "&quot;",
-              "'": "&#39;",
-            };
-
-            return entities[char];
-          });
-
-        const serviceLabels: Record<string, string> = {
-          website: "Website",
-          automation: "Business Automation",
-          ai: "AI Solutions",
-          booking: "Online Booking",
-          other: "Other",
-        };
 
         const emailHtml = `
           <h2>New SimpleFlow Lead!</h2>
           <p><strong>Name:</strong> ${escapeHtml(name)}</p>
           <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-          <p><strong>Service:</strong> ${serviceLabels[service]}</p>
+          <p><strong>Service:</strong> ${serviceLabel}</p>
           <h3>Message:</h3>
           <p>${escapeHtml(message).replace(/\n/g, "<br>")}</p>
         `;
 
-        const emailResponse = await fetch(
-          "https://api.resend.com/emails",
-          {
-            method: "POST",
-            headers: {
-              "Authorization": `Bearer ${resendApiKey}`,
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              from: "SimpleFlow <onboarding@resend.dev>",
-              to: [notificationEmail],
-              subject: "New SimpleFlow Lead",
-              html: emailHtml,
-              text: [
-                "New SimpleFlow Lead!",
-                "",
-                `Name: ${name}`,
-                `Email: ${email}`,
-                `Service: ${serviceLabels[service]}`,
-                "",
-                "Message:",
-                message,
-              ].join("\n"),
-            }),
-            signal: AbortSignal.timeout(10000),
-          },
-        );
+        await sendResendEmail({
+          to: notificationEmail,
+          subject: "New SimpleFlow Lead",
+          html: emailHtml,
+          text: [
+            "New SimpleFlow Lead!",
+            "",
+            `Name: ${name}`,
+            `Email: ${email}`,
+            `Service: ${serviceLabel}`,
+            "",
+            "Message:",
+            message,
+          ].join("\n"),
+        });
 
-        if (!emailResponse.ok) {
-          console.error(
-            "Email delivery failed:",
-            emailResponse.status,
-          );
-        } else {
-          console.log("Email notification sent successfully");
-        }
+        console.log("Email notification sent successfully");
       } catch (err) {
         console.error(
           "Email notification failed:",
