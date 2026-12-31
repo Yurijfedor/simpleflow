@@ -4,6 +4,7 @@ export interface ResendEmailOptions {
   html: string;
   text: string;
   from?: string;
+  idempotencyKey?: string;
 }
 
 export async function sendResendEmail({
@@ -12,6 +13,7 @@ export async function sendResendEmail({
   html,
   text,
   from = "SimpleFlow <onboarding@resend.dev>",
+  idempotencyKey,
 }: ResendEmailOptions): Promise<void> {
   const apiKey = Deno.env.get("RESEND_API_KEY");
 
@@ -19,12 +21,25 @@ export async function sendResendEmail({
     throw new Error("Resend configuration is missing");
   }
 
+  if (
+    idempotencyKey !== undefined &&
+    (idempotencyKey.length < 1 || idempotencyKey.length > 256)
+  ) {
+    throw new Error("Invalid Resend idempotency key");
+  }
+
+  const headers: Record<string, string> = {
+    Authorization: `Bearer ${apiKey}`,
+    "Content-Type": "application/json",
+  };
+
+  if (idempotencyKey) {
+    headers["Idempotency-Key"] = idempotencyKey;
+  }
+
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
+    headers,
     body: JSON.stringify({
       from,
       to: Array.isArray(to) ? to : [to],

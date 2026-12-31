@@ -14,7 +14,7 @@ export async function submitClientApproval({
     contentId,
     decision,
     comment,
-}: SubmitClientApprovalParams): Promise<void> {
+}: SubmitClientApprovalParams): Promise<string> {
     const normalizedComment = comment?.trim() || null;
 
     if (!contentId) {
@@ -32,8 +32,8 @@ export async function submitClientApproval({
         throw new Error("Comment cannot exceed 5000 characters.");
     }
 
-    const { error } = await supabase.rpc(
-        "submit_client_approval",
+    const { data, error } = await supabase.rpc(
+        "submit_client_approval_with_event",
         {
             p_content_id: contentId,
             p_decision: decision,
@@ -44,4 +44,12 @@ export async function submitClientApproval({
     if (error) {
         throw new Error(error.message);
     }
+
+    if (!data) {
+        throw new Error(
+            "Approval was saved, but notification event ID is missing.",
+        );
+    }
+
+    return data;
 }

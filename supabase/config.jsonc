@@ -502,5 +502,11 @@
       "import_map": "./functions/submit-lead/deno.json",
       "entrypoint": "./functions/submit-lead/index.ts",
     },
+    "marketing-notifications": {
+      "enabled": true,
+      "verify_jwt": true,
+      "import_map": "./functions/marketing-notifications/deno.json",
+      "entrypoint": "./functions/marketing-notifications/index.ts",
+    },
   },
 }

@@ -60,16 +60,27 @@ export async function recordMarketingApproval(
     contentId: string,
     decision: "approved" | "changes_requested",
     comment?: string,
-): Promise<void> {
-    const { error } = await supabase.rpc("record_marketing_approval", {
-        p_content_id: contentId,
-        p_decision: decision,
-        p_comment: comment?.trim() || null,
-    });
+): Promise<string> {
+    const { data, error } = await supabase.rpc(
+        "record_marketing_approval_with_event",
+        {
+            p_content_id: contentId,
+            p_decision: decision,
+            p_comment: comment?.trim() || null,
+        },
+    );
 
     if (error) {
         throw new Error(`Failed to save approval: ${error.message}`);
     }
+
+    if (!data) {
+        throw new Error(
+            "Approval was saved, but notification event ID is missing.",
+        );
+    }
+
+    return data;
 }
 
 export interface MarketingApproval {
