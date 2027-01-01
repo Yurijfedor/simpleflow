@@ -157,7 +157,7 @@ export default {
 
         // No eligible recipients is a valid completed event.
         if (validRecipients.length === 0) {
-          const { error: completeError } = await admin
+          const { data: completedEvent, error: completeError } = await admin
             .from("marketing_notification_events")
             .update({
               status: "processed",
@@ -168,9 +168,19 @@ export default {
               updated_at: new Date().toISOString(),
             })
             .eq("id", eventId)
-            .eq("claim_token", claimToken);
+            .eq("claim_token", claimToken)
+            .select("id")
+            .maybeSingle();
 
           if (completeError) throw completeError;
+
+          if (!completedEvent) {
+            return jsonResponse({
+              success: false,
+              processed: false,
+              reason: "Event lease was lost",
+            }, 409);
+          }
 
           return jsonResponse({
             success: true,
@@ -221,7 +231,12 @@ export default {
         let failedCount = 0;
 
         for (const delivery of deliveries ?? []) {
-          if (delivery.status === "sent") continue;
+          if (
+            delivery.status === "sent" ||
+            delivery.status === "exhausted"
+          ) {
+            continue;
+          }
 
           // Atomically claim this recipient's delivery.
           const { data: deliveryClaimRows, error: deliveryClaimError } =
@@ -244,14 +259,34 @@ export default {
             : null;
 
           if (!deliveryClaim) {
+            const { data: currentDelivery, error: currentDeliveryError } =
+              await admin
+                .from("marketing_notification_deliveries")
+                .select("status")
+                .eq("id", delivery.id)
+                .maybeSingle();
+
+            if (currentDeliveryError) {
+              throw currentDeliveryError;
+            }
+
+            if (
+              currentDelivery?.status === "sent" ||
+              currentDelivery?.status === "exhausted"
+            ) {
+              continue;
+            }
+
             failedCount++;
+
             console.warn(
               "Delivery was not claimed:",
               delivery.id,
+              currentDelivery?.status ?? "missing",
             );
+
             continue;
           }
-
           const deliveryClaimToken = deliveryClaim
             .delivery_claim_token as string;
 
@@ -366,7 +401,9 @@ export default {
         if (finalError) throw finalError;
 
         const hasFailures = (finalDeliveries ?? []).some(
-          (delivery) => delivery.status !== "sent",
+          (delivery) =>
+            delivery.status !== "sent" &&
+            delivery.status !== "exhausted",
         );
 
         if (hasFailures) {
