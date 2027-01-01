@@ -7,6 +7,7 @@ import {
   recordMarketingApproval,
   type MarketingClient,
 } from "../../../services/marketingApproval";
+import { dispatchMarketingNotification } from "../../../services/marketingNotifications";
 import "./ApprovalDashboard.css";
 
 const statusLabels: Record<ApprovalStatus, string> = {
@@ -161,7 +162,9 @@ export default function ApprovalDashboard() {
         : undefined;
 
     try {
-      await recordMarketingApproval(id, status, comment);
+      const eventId = await recordMarketingApproval(id, status, comment);
+
+      await dispatchMarketingNotification(eventId);
 
       const updatedApprovals = await getMarketingApprovals([id]);
 

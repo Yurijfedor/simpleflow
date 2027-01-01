@@ -9,6 +9,7 @@ import {
   submitClientApproval,
   type ClientApprovalDecision,
 } from "../../services/marketingClientApproval";
+import { dispatchMarketingNotification } from "../../services/marketingNotifications";
 import { useMarketingClient } from "../../contexts/useMarketingClient";
 import SignOutButton from "../../components/auth/SignOutButton";
 import "./MarketingPortal.css";
@@ -171,11 +172,13 @@ export default function MarketingPortalPage() {
     });
 
     try {
-      await submitClientApproval({
+      const eventId = await submitClientApproval({
         contentId,
         decision,
         comment: comments[contentId] ?? "",
       });
+
+      await dispatchMarketingNotification(eventId);
 
       setFeedback((previous) => ({
         ...previous,
